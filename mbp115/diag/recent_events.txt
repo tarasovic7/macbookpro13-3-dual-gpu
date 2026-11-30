@@ -1,0 +1,294 @@
+﻿=== MacBookPro11,5 RECENT EVENTS & STATUS | 2026-11-30T19:20:50.8514825+01:00 ===
+
+=== DISPLAY PNP & WIN32_VIDEOCONTROLLER ===
+
+Status          Problem ProblemCode FriendlyName                        InstanceId                                     
+------          ------- ----------- ------------                        ----------                                     
+OK         CM_PROB_NONE             AMD Radeon R9 M375X Series          PCI\VEN_1002&DEV_6821&SUBSYS_0149106B&REV_83...
+Unknown CM_PROB_PHANTOM             Intel(R) Iris(TM) Pro Graphics 5200 PCI\VEN_8086&DEV_0D26&SUBSYS_0148106B&REV_08...
+
+
+Name                   : AMD Radeon R9 M375X Series
+PNPDeviceID            : PCI\VEN_1002&DEV_6821&SUBSYS_0149106B&REV_83\4&2BA8DD7C&0&0008
+Status                 : OK
+ConfigManagerErrorCode : 0
+DriverVersion          : 27.20.15030.4000
+VideoModeDescription   : 2880 x 1800 x 4294967296 colors
+
+=== FAST STARTUP & DISPLAY TOPOLOGY ===
+HiberbootEnabled = 1
+
+Status          Problem ProblemCode FriendlyName                   InstanceId                              
+------          ------- ----------- ------------                   ----------                              
+Unknown CM_PROB_PHANTOM             Integrated Monitor (Color LCD) DISPLAY\APPA02F\4&29F6EEA4&0&UID265988  
+Unknown CM_PROB_PHANTOM             Generic Monitor                DISPLAY\DEFAULT_MONITOR\1&8713BCA&0&UID0
+OK         CM_PROB_NONE             Integrated Monitor (Color LCD) DISPLAY\APPA02F\5&2718B6DB&0&UID256     
+Unknown CM_PROB_PHANTOM             Integrated Monitor (Color LCD) DISPLAY\APPA02F\5&2718B6DB&0&UID0
+
+=== UEFI NVRAM PROBE (SeSystemEnvironmentPrivilege) ===
+Enable SeSystemEnvironmentPrivilege: err=0 (0 = ERROR_SUCCESS)
+  BootCurrent        {8be4df61-93ca-11d2-aa0d-00e098032b8c} -> OK len=2 attr=0x80000006 hex=00-00
+  csr-active-config  {7c436110-ab2a-4bbb-a880-fe41995c9f82} -> ERR win32=203 (0xCB) attr=0x00000000
+  prev-lang:kbd      {7c436110-ab2a-4bbb-a880-fe41995c9f82} -> ERR win32=203 (0xCB) attr=0x00000000
+  gpu-power-prefs    {fa4ce28d-b62f-4c99-9cc3-6815686e30f9} -> ERR win32=5 (0x5) attr=0x00000000
+  gpu-active         {fa4ce28d-b62f-4c99-9cc3-6815686e30f9} -> ERR win32=5 (0x5) attr=0x00000000
+
+=== SYSTEM EVENT LOG (LAST 2 HOURS: GPU / POWER / ERRORS / UPDATE) ===
+19:16:50 | ID=7023  | Lvl=Error | Service Control Manager          | Služba Správca stiahnutých máp bola ukončená s nasledujúcou chybou: The request is not supported.
+19:14:41 | ID=2042  | Lvl=Error | Microsoft-Windows-Windows Firewall With Advanced Security | Čítanie konfigurácie zlyhalo Konfigurácia: 18 Chyba: Access is denied.
+19:14:41 | ID=2042  | Lvl=Error | Microsoft-Windows-Windows Firewall With Advanced Security | Čítanie konfigurácie zlyhalo Konfigurácia: 18 Chyba: Access is denied.
+19:14:35 | ID=219   | Lvl=Warning | Microsoft-Windows-Kernel-PnP     | The driver \Driver\WUDFRd failed to load. Device: USB\VID_05AC&PID_0274&MI_02\6&3b349b57&0&0002 Status: 0xC0000365
+19:14:35 | ID=10118 | Lvl=Information | Microsoft-Windows-DriverFrameworks-UserMode | UMDF reflector is unable to connect to service control manager (SCM). This is expected during boot, when SCM has not started yet. Will retry when it starts.
+19:14:35 | ID=521   | Lvl=Information | Microsoft-Windows-Kernel-Power   | Active battery count change.
+19:14:35 | ID=105   | Lvl=Information | Microsoft-Windows-Kernel-Power   | Power source change.
+19:14:35 | ID=521   | Lvl=Information | Microsoft-Windows-Kernel-Power   | Active battery count change.
+19:14:35 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 7 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+19:14:35 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 5 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+19:14:35 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 3 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+19:14:35 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 1 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+19:14:35 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 6 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+19:14:35 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 4 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+19:14:35 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 2 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+19:14:35 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 0 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+19:14:34 | ID=219   | Lvl=Warning | Microsoft-Windows-Kernel-PnP     | The driver \Driver\WudfRd failed to load. Device: ACPI\ACPI0008\4&165a1466&0 Status: 0xC0000365
+19:14:34 | ID=10118 | Lvl=Information | Microsoft-Windows-DriverFrameworks-UserMode | UMDF reflector is unable to connect to service control manager (SCM). This is expected during boot, when SCM has not started yet. Will retry when it starts.
+19:14:33 | ID=172   | Lvl=Information | Microsoft-Windows-Kernel-Power   | Connectivity state in standby: Disconnected, Reason: NIC compliance
+19:14:33 | ID=41    | Lvl=Critical | Microsoft-Windows-Kernel-Power   | The system has rebooted without cleanly shutting down first. This error could be caused if the system stopped responding, crashed, or lost power unexpectedly.
+19:14:39 | ID=6013  | Lvl=Information | EventLog                         | The system uptime is 9 seconds.
+19:14:39 | ID=6005  | Lvl=Information | EventLog                         | The Event log service was started.
+19:14:39 | ID=6009  | Lvl=Information | EventLog                         | Microsoft (R) Windows (R) 10.00. 26300 Multiprocessor Free.
+19:14:39 | ID=6008  | Lvl=Error | EventLog                         | The previous system shutdown at 19:12:47 on ‎30. ‎11. ‎2026 was unexpected.
+19:14:30 | ID=27    | Lvl=Information | Microsoft-Windows-Kernel-Boot    | The boot type was 0x0.
+19:14:30 | ID=25    | Lvl=Information | Microsoft-Windows-Kernel-Boot    | The boot menu policy was 0x1.
+19:14:30 | ID=238   | Lvl=Information | Microsoft-Windows-Kernel-Boot    | EFI time zone bias: 2047. Daylight flags: 0. Firmware time: ‎2026‎-‎11‎-‎30T19:14:29.000000000Z.
+19:14:30 | ID=20    | Lvl=Information | Microsoft-Windows-Kernel-Boot    | The last shutdown's success status was false. The last boot's success status was true.
+19:14:30 | ID=32    | Lvl=Information | Microsoft-Windows-Kernel-Boot    | The bootmgr spent 0 ms waiting for user input.
+19:14:30 | ID=18    | Lvl=Information | Microsoft-Windows-Kernel-Boot    | There are 0x1 boot options on this system.
+19:14:30 | ID=153   | Lvl=Information | Microsoft-Windows-Kernel-Boot    | Virtualization-based security (policies: 0) is disabled.
+19:12:49 | ID=2042  | Lvl=Error | Microsoft-Windows-Windows Firewall With Advanced Security | Čítanie konfigurácie zlyhalo Konfigurácia: 18 Chyba: Access is denied.
+19:12:48 | ID=2042  | Lvl=Error | Microsoft-Windows-Windows Firewall With Advanced Security | Čítanie konfigurácie zlyhalo Konfigurácia: 18 Chyba: Access is denied.
+19:12:43 | ID=219   | Lvl=Warning | Microsoft-Windows-Kernel-PnP     | The driver \Driver\WUDFRd failed to load. Device: USB\VID_05AC&PID_0274&MI_02\6&3b349b57&0&0002 Status: 0xC0000365
+19:12:43 | ID=10118 | Lvl=Information | Microsoft-Windows-DriverFrameworks-UserMode | UMDF reflector is unable to connect to service control manager (SCM). This is expected during boot, when SCM has not started yet. Will retry when it starts.
+19:12:43 | ID=521   | Lvl=Information | Microsoft-Windows-Kernel-Power   | Active battery count change.
+19:12:43 | ID=105   | Lvl=Information | Microsoft-Windows-Kernel-Power   | Power source change.
+19:12:43 | ID=521   | Lvl=Information | Microsoft-Windows-Kernel-Power   | Active battery count change.
+19:12:43 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 7 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+19:12:43 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 5 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+19:12:43 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 3 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+19:12:43 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 1 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+19:12:43 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 6 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+19:12:43 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 4 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+19:12:43 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 2 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+19:12:43 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 0 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+19:12:42 | ID=219   | Lvl=Warning | Microsoft-Windows-Kernel-PnP     | The driver \Driver\WudfRd failed to load. Device: ACPI\ACPI0008\4&165a1466&0 Status: 0xC0000365
+19:12:42 | ID=10118 | Lvl=Information | Microsoft-Windows-DriverFrameworks-UserMode | UMDF reflector is unable to connect to service control manager (SCM). This is expected during boot, when SCM has not started yet. Will retry when it starts.
+19:12:41 | ID=172   | Lvl=Information | Microsoft-Windows-Kernel-Power   | Connectivity state in standby: Disconnected, Reason: NIC compliance
+19:12:41 | ID=41    | Lvl=Critical | Microsoft-Windows-Kernel-Power   | The system has rebooted without cleanly shutting down first. This error could be caused if the system stopped responding, crashed, or lost power unexpectedly.
+19:12:47 | ID=6013  | Lvl=Information | EventLog                         | The system uptime is 8 seconds.
+19:12:47 | ID=6005  | Lvl=Information | EventLog                         | The Event log service was started.
+19:12:47 | ID=6009  | Lvl=Information | EventLog                         | Microsoft (R) Windows (R) 10.00. 26300 Multiprocessor Free.
+19:12:47 | ID=6008  | Lvl=Error | EventLog                         | The previous system shutdown at 19:10:57 on ‎30. ‎11. ‎2026 was unexpected.
+19:12:38 | ID=27    | Lvl=Information | Microsoft-Windows-Kernel-Boot    | The boot type was 0x0.
+19:12:38 | ID=25    | Lvl=Information | Microsoft-Windows-Kernel-Boot    | The boot menu policy was 0x1.
+19:12:38 | ID=238   | Lvl=Information | Microsoft-Windows-Kernel-Boot    | EFI time zone bias: 2047. Daylight flags: 0. Firmware time: ‎2026‎-‎11‎-‎30T19:12:38.000000000Z.
+19:12:38 | ID=20    | Lvl=Information | Microsoft-Windows-Kernel-Boot    | The last shutdown's success status was true. The last boot's success status was true.
+19:12:38 | ID=32    | Lvl=Information | Microsoft-Windows-Kernel-Boot    | The bootmgr spent 0 ms waiting for user input.
+19:12:38 | ID=18    | Lvl=Information | Microsoft-Windows-Kernel-Boot    | There are 0x1 boot options on this system.
+19:12:38 | ID=153   | Lvl=Information | Microsoft-Windows-Kernel-Boot    | Virtualization-based security (policies: 0) is disabled.
+19:09:33 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 4 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+19:09:33 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 2 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+19:09:33 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 0 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+19:09:32 | ID=219   | Lvl=Warning | Microsoft-Windows-Kernel-PnP     | The driver \Driver\WudfRd failed to load. Device: ACPI\ACPI0008\4&165a1466&0 Status: 0xC0000365
+19:09:32 | ID=10118 | Lvl=Information | Microsoft-Windows-DriverFrameworks-UserMode | UMDF reflector is unable to connect to service control manager (SCM). This is expected during boot, when SCM has not started yet. Will retry when it starts.
+19:09:32 | ID=172   | Lvl=Information | Microsoft-Windows-Kernel-Power   | Connectivity state in standby: Disconnected, Reason: NIC compliance
+19:09:29 | ID=27    | Lvl=Information | Microsoft-Windows-Kernel-Boot    | The boot type was 0x0.
+19:09:29 | ID=25    | Lvl=Information | Microsoft-Windows-Kernel-Boot    | The boot menu policy was 0x1.
+19:09:29 | ID=238   | Lvl=Information | Microsoft-Windows-Kernel-Boot    | EFI time zone bias: 2047. Daylight flags: 0. Firmware time: ‎2026‎-‎11‎-‎30T19:09:28.000000000Z.
+19:09:29 | ID=20    | Lvl=Information | Microsoft-Windows-Kernel-Boot    | The last shutdown's success status was true. The last boot's success status was true.
+19:09:29 | ID=32    | Lvl=Information | Microsoft-Windows-Kernel-Boot    | The bootmgr spent 0 ms waiting for user input.
+19:09:29 | ID=18    | Lvl=Information | Microsoft-Windows-Kernel-Boot    | There are 0x1 boot options on this system.
+19:09:29 | ID=153   | Lvl=Information | Microsoft-Windows-Kernel-Boot    | Virtualization-based security (policies: 0) is disabled.
+19:08:36 | ID=577   | Lvl=Information | Microsoft-Windows-Kernel-Power   | The system has prepared for a system initiated reboot from Active.
+19:08:35 | ID=109   | Lvl=Information | Microsoft-Windows-Kernel-Power   | The kernel power manager has initiated a shutdown transition. Action: Power Action Reboot Event Code: 0x0 Reason: Kernel API
+19:09:37 | ID=6013  | Lvl=Information | EventLog                         | The system uptime is 8 seconds.
+19:09:37 | ID=6005  | Lvl=Information | EventLog                         | The Event log service was started.
+19:09:37 | ID=6009  | Lvl=Information | EventLog                         | Microsoft (R) Windows (R) 10.00. 26300 Multiprocessor Free.
+19:08:34 | ID=6006  | Lvl=Information | EventLog                         | The Event log service was stopped.
+19:08:31 | ID=10010 | Lvl=Error | Microsoft-Windows-DistributedCOM | The server {9BA05972-F6A8-11CF-A442-00A0C90A8F39} did not register with DCOM within the required timeout.
+19:06:58 | ID=566   | Lvl=Information | Microsoft-Windows-Kernel-Power   | The system session has transitioned from 2 to 4. Reason InputAccelerometer BootId: 22
+19:06:57 | ID=1     | Lvl=Information | Microsoft-Windows-Power-Troubleshooter | Systém obnovil svoju činnosť po prechode z úsporného režimu. Čas prechodu do režimu spánku: ‎2026‎-‎11‎-‎30T18:06:48.585584700Z Čas prebudenia: ‎2026‎-‎11‎-‎30T18:06:56.182004600Z Zdroj prebudenia: Device -Microsoft AC Adapter
+19:06:56 | ID=566   | Lvl=Information | Microsoft-Windows-Kernel-Power   | The system session has transitioned from 1 to 2. Reason SxTransition BootId: 22
+19:06:50 | ID=137   | Lvl=Error | Microsoft-Windows-Kernel-Power   | The system firmware has changed the processor's memory type range registers (MTRRs) across a sleep state transition (S4). This can result in reduced resume performance.
+19:06:50 | ID=107   | Lvl=Information | Microsoft-Windows-Kernel-Power   | The system has resumed from sleep.
+19:06:49 | ID=42    | Lvl=Information | Microsoft-Windows-Kernel-Power   | The system is entering sleep. Sleep Reason: Button or Lid
+19:06:48 | ID=566   | Lvl=Information | Microsoft-Windows-Kernel-Power   | The system session has transitioned from 0 to 1. Reason ScreenOffGracePeriod BootId: 22
+19:02:51 | ID=105   | Lvl=Information | Microsoft-Windows-Kernel-Power   | Power source change.
+19:00:33 | ID=51    | Lvl=Information | Microsoft-Windows-UserModePowerService | Process C:\Windows\ImmersiveControlPanel\SystemSettings.exe (process ID:1748) reset overlay policy scheme from {ded574b5-45a0-4f42-8737-46345c09c238} to {00000000-0000-0000-0000-000000000000}
+18:55:35 | ID=51    | Lvl=Information | Microsoft-Windows-UserModePowerService | Process C:\Windows\ImmersiveControlPanel\SystemSettings.exe (process ID:4376) reset overlay policy scheme from {00000000-0000-0000-0000-000000000000} to {ded574b5-45a0-4f42-8737-46345c09c238}
+18:53:05 | ID=7023  | Lvl=Error | Service Control Manager          | Služba Správca stiahnutých máp bola ukončená s nasledujúcou chybou: The request is not supported.
+18:50:56 | ID=2042  | Lvl=Error | Microsoft-Windows-Windows Firewall With Advanced Security | Čítanie konfigurácie zlyhalo Konfigurácia: 18 Chyba: Access is denied.
+18:50:55 | ID=2042  | Lvl=Error | Microsoft-Windows-Windows Firewall With Advanced Security | Čítanie konfigurácie zlyhalo Konfigurácia: 18 Chyba: Access is denied.
+18:50:52 | ID=219   | Lvl=Warning | Microsoft-Windows-Kernel-PnP     | The driver \Driver\WUDFRd failed to load. Device: USB\VID_05AC&PID_0274&MI_02\6&3b349b57&0&0002 Status: 0xC0000365
+18:50:52 | ID=10118 | Lvl=Information | Microsoft-Windows-DriverFrameworks-UserMode | UMDF reflector is unable to connect to service control manager (SCM). This is expected during boot, when SCM has not started yet. Will retry when it starts.
+18:50:51 | ID=521   | Lvl=Information | Microsoft-Windows-Kernel-Power   | Active battery count change.
+18:50:51 | ID=521   | Lvl=Information | Microsoft-Windows-Kernel-Power   | Active battery count change.
+18:50:51 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 7 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+18:50:51 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 5 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+18:50:51 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 3 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+18:50:51 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 1 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+18:50:51 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 6 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+18:50:51 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 4 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+18:50:51 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 2 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+18:50:51 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 0 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+18:50:50 | ID=219   | Lvl=Warning | Microsoft-Windows-Kernel-PnP     | The driver \Driver\WudfRd failed to load. Device: ACPI\ACPI0008\4&165a1466&0 Status: 0xC0000365
+18:50:50 | ID=10118 | Lvl=Information | Microsoft-Windows-DriverFrameworks-UserMode | UMDF reflector is unable to connect to service control manager (SCM). This is expected during boot, when SCM has not started yet. Will retry when it starts.
+18:50:50 | ID=172   | Lvl=Information | Microsoft-Windows-Kernel-Power   | Connectivity state in standby: Disconnected, Reason: NIC compliance
+18:50:47 | ID=27    | Lvl=Information | Microsoft-Windows-Kernel-Boot    | The boot type was 0x0.
+18:50:47 | ID=25    | Lvl=Information | Microsoft-Windows-Kernel-Boot    | The boot menu policy was 0x1.
+18:50:47 | ID=238   | Lvl=Information | Microsoft-Windows-Kernel-Boot    | EFI time zone bias: 2047. Daylight flags: 0. Firmware time: ‎2026‎-‎11‎-‎30T18:50:46.000000000Z.
+18:50:47 | ID=20    | Lvl=Information | Microsoft-Windows-Kernel-Boot    | The last shutdown's success status was true. The last boot's success status was true.
+18:50:47 | ID=32    | Lvl=Information | Microsoft-Windows-Kernel-Boot    | The bootmgr spent 0 ms waiting for user input.
+18:50:47 | ID=18    | Lvl=Information | Microsoft-Windows-Kernel-Boot    | There are 0x1 boot options on this system.
+18:50:47 | ID=153   | Lvl=Information | Microsoft-Windows-Kernel-Boot    | Virtualization-based security (policies: 0) is disabled.
+18:50:27 | ID=577   | Lvl=Information | Microsoft-Windows-Kernel-Power   | The system has prepared for a system initiated reboot from Active.
+18:50:25 | ID=109   | Lvl=Information | Microsoft-Windows-Kernel-Power   | The kernel power manager has initiated a shutdown transition. Action: Power Action Reboot Event Code: 0x0 Reason: Kernel API
+18:50:54 | ID=6013  | Lvl=Information | EventLog                         | The system uptime is 6 seconds.
+18:50:54 | ID=6005  | Lvl=Information | EventLog                         | The Event log service was started.
+18:50:54 | ID=6009  | Lvl=Information | EventLog                         | Microsoft (R) Windows (R) 10.00. 26300 Multiprocessor Free.
+18:50:24 | ID=6006  | Lvl=Information | EventLog                         | The Event log service was stopped.
+18:50:21 | ID=10010 | Lvl=Error | Microsoft-Windows-DistributedCOM | The server {9BA05972-F6A8-11CF-A442-00A0C90A8F39} did not register with DCOM within the required timeout.
+18:50:21 | ID=10010 | Lvl=Error | Microsoft-Windows-DistributedCOM | The server {9BA05972-F6A8-11CF-A442-00A0C90A8F39} did not register with DCOM within the required timeout.
+18:37:02 | ID=43    | Lvl=Information | Microsoft-Windows-WindowsUpdateClient | Inštalácia spustená: Windows spustil inštaláciu nasledujúcej aktualizácie: 2026-11 Ukážka aktualizácie (KB5132057) (26300.10075)
+18:36:32 | ID=7023  | Lvl=Error | Service Control Manager          | Služba Správca stiahnutých máp bola ukončená s nasledujúcou chybou: The request is not supported.
+18:35:56 | ID=37    | Lvl=Warning | Microsoft-Windows-Kernel-Processor-Power | The speed of processor 0 in group 0 is being limited by system firmware. The processor has been in this reduced performance state for 0 seconds since the last report.
+18:35:56 | ID=37    | Lvl=Warning | Microsoft-Windows-Kernel-Processor-Power | The speed of processor 3 in group 0 is being limited by system firmware. The processor has been in this reduced performance state for 0 seconds since the last report.
+18:35:56 | ID=37    | Lvl=Warning | Microsoft-Windows-Kernel-Processor-Power | The speed of processor 5 in group 0 is being limited by system firmware. The processor has been in this reduced performance state for 0 seconds since the last report.
+18:35:56 | ID=37    | Lvl=Warning | Microsoft-Windows-Kernel-Processor-Power | The speed of processor 7 in group 0 is being limited by system firmware. The processor has been in this reduced performance state for 0 seconds since the last report.
+18:35:56 | ID=37    | Lvl=Warning | Microsoft-Windows-Kernel-Processor-Power | The speed of processor 6 in group 0 is being limited by system firmware. The processor has been in this reduced performance state for 0 seconds since the last report.
+18:35:56 | ID=37    | Lvl=Warning | Microsoft-Windows-Kernel-Processor-Power | The speed of processor 4 in group 0 is being limited by system firmware. The processor has been in this reduced performance state for 0 seconds since the last report.
+18:35:56 | ID=37    | Lvl=Warning | Microsoft-Windows-Kernel-Processor-Power | The speed of processor 1 in group 0 is being limited by system firmware. The processor has been in this reduced performance state for 0 seconds since the last report.
+18:35:56 | ID=37    | Lvl=Warning | Microsoft-Windows-Kernel-Processor-Power | The speed of processor 2 in group 0 is being limited by system firmware. The processor has been in this reduced performance state for 0 seconds since the last report.
+18:34:24 | ID=2042  | Lvl=Error | Microsoft-Windows-Windows Firewall With Advanced Security | Čítanie konfigurácie zlyhalo Konfigurácia: 18 Chyba: Access is denied.
+18:34:24 | ID=2042  | Lvl=Error | Microsoft-Windows-Windows Firewall With Advanced Security | Čítanie konfigurácie zlyhalo Konfigurácia: 18 Chyba: Access is denied.
+18:34:19 | ID=219   | Lvl=Warning | Microsoft-Windows-Kernel-PnP     | The driver \Driver\WUDFRd failed to load. Device: USB\VID_05AC&PID_0274&MI_02\6&3b349b57&0&0002 Status: 0xC0000365
+18:34:19 | ID=10118 | Lvl=Information | Microsoft-Windows-DriverFrameworks-UserMode | UMDF reflector is unable to connect to service control manager (SCM). This is expected during boot, when SCM has not started yet. Will retry when it starts.
+18:34:18 | ID=521   | Lvl=Information | Microsoft-Windows-Kernel-Power   | Active battery count change.
+18:34:18 | ID=521   | Lvl=Information | Microsoft-Windows-Kernel-Power   | Active battery count change.
+18:34:18 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 7 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+18:34:18 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 5 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+18:34:18 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 3 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+18:34:18 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 1 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+18:34:18 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 6 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+18:34:18 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 4 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+18:34:18 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 2 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+18:34:18 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 0 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+18:34:17 | ID=219   | Lvl=Warning | Microsoft-Windows-Kernel-PnP     | The driver \Driver\WudfRd failed to load. Device: ACPI\ACPI0008\4&165a1466&0 Status: 0xC0000365
+18:34:17 | ID=10118 | Lvl=Information | Microsoft-Windows-DriverFrameworks-UserMode | UMDF reflector is unable to connect to service control manager (SCM). This is expected during boot, when SCM has not started yet. Will retry when it starts.
+18:34:17 | ID=172   | Lvl=Information | Microsoft-Windows-Kernel-Power   | Connectivity state in standby: Disconnected, Reason: NIC compliance
+18:34:14 | ID=27    | Lvl=Information | Microsoft-Windows-Kernel-Boot    | The boot type was 0x0.
+18:34:14 | ID=25    | Lvl=Information | Microsoft-Windows-Kernel-Boot    | The boot menu policy was 0x1.
+18:34:14 | ID=238   | Lvl=Information | Microsoft-Windows-Kernel-Boot    | EFI time zone bias: 2047. Daylight flags: 0. Firmware time: ‎2026‎-‎11‎-‎30T18:34:13.000000000Z.
+18:34:14 | ID=20    | Lvl=Information | Microsoft-Windows-Kernel-Boot    | The last shutdown's success status was true. The last boot's success status was true.
+18:34:14 | ID=32    | Lvl=Information | Microsoft-Windows-Kernel-Boot    | The bootmgr spent 0 ms waiting for user input.
+18:34:14 | ID=18    | Lvl=Information | Microsoft-Windows-Kernel-Boot    | There are 0x1 boot options on this system.
+18:34:14 | ID=153   | Lvl=Information | Microsoft-Windows-Kernel-Boot    | Virtualization-based security (policies: 0) is disabled.
+18:33:59 | ID=577   | Lvl=Information | Microsoft-Windows-Kernel-Power   | The system has prepared for a system initiated reboot from Active.
+18:33:58 | ID=109   | Lvl=Information | Microsoft-Windows-Kernel-Power   | The kernel power manager has initiated a shutdown transition. Action: Power Action Reboot Event Code: 0x0 Reason: Kernel API
+18:34:22 | ID=6013  | Lvl=Information | EventLog                         | The system uptime is 7 seconds.
+18:34:22 | ID=6005  | Lvl=Information | EventLog                         | The Event log service was started.
+18:34:22 | ID=6009  | Lvl=Information | EventLog                         | Microsoft (R) Windows (R) 10.00. 26300 Multiprocessor Free.
+18:33:57 | ID=6006  | Lvl=Information | EventLog                         | The Event log service was stopped.
+18:33:55 | ID=20    | Lvl=Error | Microsoft-Windows-WindowsUpdateClient | Zlyhanie inštalácie: Systému Windows sa nepodarilo nainštalovať nasledujúcu aktualizáciu. Vyskytla sa chyba 0x8024202A: 2026-10 .NET Framework Aktualizácia zabezpečenia (KB5127694).
+18:33:55 | ID=19    | Lvl=Information | Microsoft-Windows-WindowsUpdateClient | Inštalácia bola úspešná: Systém Windows úspešne nainštaloval nasledujúcu aktualizáciu: 2026-11 .NET Framework Ukážka aktualizácie (KB5137006)
+18:32:21 | ID=2042  | Lvl=Error | Microsoft-Windows-Windows Firewall With Advanced Security | Čítanie konfigurácie zlyhalo Konfigurácia: 18 Chyba: Access is denied.
+18:32:20 | ID=2042  | Lvl=Error | Microsoft-Windows-Windows Firewall With Advanced Security | Čítanie konfigurácie zlyhalo Konfigurácia: 18 Chyba: Access is denied.
+18:32:16 | ID=219   | Lvl=Warning | Microsoft-Windows-Kernel-PnP     | The driver \Driver\WUDFRd failed to load. Device: USB\VID_05AC&PID_0274&MI_02\6&3b349b57&0&0002 Status: 0xC0000365
+18:32:16 | ID=10118 | Lvl=Information | Microsoft-Windows-DriverFrameworks-UserMode | UMDF reflector is unable to connect to service control manager (SCM). This is expected during boot, when SCM has not started yet. Will retry when it starts.
+18:32:15 | ID=521   | Lvl=Information | Microsoft-Windows-Kernel-Power   | Active battery count change.
+18:32:15 | ID=521   | Lvl=Information | Microsoft-Windows-Kernel-Power   | Active battery count change.
+18:32:15 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 7 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+18:32:15 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 5 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+18:32:15 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 3 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+18:32:15 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 1 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+18:32:15 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 6 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+18:32:15 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 4 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+18:32:15 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 2 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+18:32:15 | ID=55    | Lvl=Information | Microsoft-Windows-Kernel-Processor-Power | Processor 0 in group 0 exposes the following power management capabilities: Idle state type: ACPI Idle (C) States (2 state(s)) Performance state type: ACPI Performance (P) / Throttle (T) States Nominal Frequency (MHz): 2501 Maximum performa...
+18:32:14 | ID=219   | Lvl=Warning | Microsoft-Windows-Kernel-PnP     | The driver \Driver\WudfRd failed to load. Device: ACPI\ACPI0008\4&165a1466&0 Status: 0xC0000365
+18:32:14 | ID=10118 | Lvl=Information | Microsoft-Windows-DriverFrameworks-UserMode | UMDF reflector is unable to connect to service control manager (SCM). This is expected during boot, when SCM has not started yet. Will retry when it starts.
+18:32:14 | ID=172   | Lvl=Information | Microsoft-Windows-Kernel-Power   | Connectivity state in standby: Disconnected, Reason: NIC compliance
+18:32:11 | ID=27    | Lvl=Information | Microsoft-Windows-Kernel-Boot    | The boot type was 0x0.
+18:32:11 | ID=25    | Lvl=Information | Microsoft-Windows-Kernel-Boot    | The boot menu policy was 0x1.
+18:32:11 | ID=238   | Lvl=Information | Microsoft-Windows-Kernel-Boot    | EFI time zone bias: 2047. Daylight flags: 0. Firmware time: ‎2026‎-‎11‎-‎30T18:32:10.000000000Z.
+18:32:11 | ID=20    | Lvl=Information | Microsoft-Windows-Kernel-Boot    | The last shutdown's success status was true. The last boot's success status was true.
+18:32:11 | ID=32    | Lvl=Information | Microsoft-Windows-Kernel-Boot    | The bootmgr spent 0 ms waiting for user input.
+18:32:11 | ID=18    | Lvl=Information | Microsoft-Windows-Kernel-Boot    | There are 0x1 boot options on this system.
+18:32:11 | ID=153   | Lvl=Information | Microsoft-Windows-Kernel-Boot    | Virtualization-based security (policies: 0) is disabled.
+18:32:03 | ID=577   | Lvl=Information | Microsoft-Windows-Kernel-Power   | The system has prepared for a system initiated reboot from Active.
+18:32:03 | ID=109   | Lvl=Information | Microsoft-Windows-Kernel-Power   | The kernel power manager has initiated a shutdown transition. Action: Power Action Reboot Event Code: 0x0 Reason: Kernel API
+18:32:19 | ID=6013  | Lvl=Information | EventLog                         | The system uptime is 7 seconds.
+18:32:19 | ID=6005  | Lvl=Information | EventLog                         | The Event log service was started.
+18:32:19 | ID=6009  | Lvl=Information | EventLog                         | Microsoft (R) Windows (R) 10.00. 26300 Multiprocessor Free.
+18:32:02 | ID=6006  | Lvl=Information | EventLog                         | The Event log service was stopped.
+18:30:36 | ID=37    | Lvl=Warning | Microsoft-Windows-Kernel-Processor-Power | The speed of processor 5 in group 0 is being limited by system firmware. The processor has been in this reduced performance state for 2 seconds since the last report.
+18:30:36 | ID=37    | Lvl=Warning | Microsoft-Windows-Kernel-Processor-Power | The speed of processor 3 in group 0 is being limited by system firmware. The processor has been in this reduced performance state for 2 seconds since the last report.
+18:30:36 | ID=37    | Lvl=Warning | Microsoft-Windows-Kernel-Processor-Power | The speed of processor 2 in group 0 is being limited by system firmware. The processor has been in this reduced performance state for 2 seconds since the last report.
+18:30:36 | ID=37    | Lvl=Warning | Microsoft-Windows-Kernel-Processor-Power | The speed of processor 1 in group 0 is being limited by system firmware. The processor has been in this reduced performance state for 2 seconds since the last report.
+
+=== CRASH DUMPS & WER REPORTS ===
+LiveKernelReports:
+  C:\Windows\LiveKernelReports\WATCHDOG\WATCHDOG-20261130-1745.dmp | 279274 B | 30. 11. 2026 17:45:14
+  C:\Windows\LiveKernelReports\WATCHDOG\WATCHDOG-20261130-1744.dmp | 279262 B | 30. 11. 2026 17:44:06
+  C:\Windows\LiveKernelReports\WATCHDOG-20261130-1739.dmp | 0 B | 30. 11. 2026 17:39:33
+Minidump:
+  (none)
+WER ReportQueue (last 4h):
+  (none)
+
+=== TOOLCHAIN (WSL & PYTHON) ===
+Default Version: 2
+
+WSL1 is not supported with your current machine configuration.
+
+Please enable the "Windows Subsystem for Linux" optional component to use WSL1.
+
+WSL2 is unable to start since virtualization is not enabled on this machine.
+
+Please ensure the "Virtual Machine Platform" optional component is enabled and virtualization is turned on in your computer's firmware settings.
+
+
+
+Enable "Virtual Machine Platform" by running: wsl.exe --install --no-distribution
+
+
+
+For information please visit https://aka.ms/enablevirtualization
+
+
+Windows Subsystem for Linux has no installed distributions.
+
+You can resolve this by installing a distribution with the instructions below:
+
+
+
+Use 'wsl.exe --list --online' to list available distributions
+
+and 'wsl.exe --install <Distro>' to install.
+
+
+Python: Python 3.12.10
+
+=== REFIND_USB DRIVE ===
+
+DriveLetter FileSystemLabel FileSystemType DriveType SizeGB
+----------- --------------- -------------- --------- ------
+          F                 Unknown        Removable      0
+          D REFIND_USB      FAT32          Removable  29,28
+Listing D:\EFI\BOOT:
+
+Mode   Name        Length
+----   ----        ------
+d----- icons             
+da---- vars              
+-a---- BOOTX64.EFI 278328
+-a---- refind.conf 1407

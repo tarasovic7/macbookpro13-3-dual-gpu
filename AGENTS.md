@@ -8,6 +8,7 @@ Welcome to **MacBookPro13,3 Windows 11 Dual-GPU Hack**!
 - **Intel-Only S3 + Brightness ACPI Bridge:** [`uefi/m1b_igpu/SSDT_IGPU_MBP133.asl`](uefi/m1b_igpu/SSDT_IGPU_MBP133.asl)
 - **USB Deployment (`clean` vs `dev`):** [`scripts/Deploy-USB.ps1`](scripts/Deploy-USB.ps1)
 - **Build & MacBook Pro Porting Guide:** [`docs/BUILD_AND_PORT_GUIDE.md`](docs/BUILD_AND_PORT_GUIDE.md)
+- **Verified `MacBookPro11,5` Port (Mid-2015, Intel Iris Pro 5200 + AMD Radeon R9 M370X):** [`mbp115/README.md`](mbp115/README.md)
 - **Undocumented Hardware & Firmware Reference (EN / SK):**
   - [`docs/undocumented_hardware_findings_en.html`](docs/undocumented_hardware_findings_en.html)
   - [`docs/undocumented_hardware_findings.html`](docs/undocumented_hardware_findings.html)

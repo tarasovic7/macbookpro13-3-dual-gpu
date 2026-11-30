@@ -1,0 +1,89 @@
+=== MILESTONE 2 HYBRID DUAL-GPU REPORT ===
+Mode=1 (mode1_hybrid) | Version=1 | ChecksumOK=True (sum8=0)
+Flags=0x00001bdf [BEFORE_EBS|AFTER_EBS|POST_ACTION|SETOS_OK|GMUX_IGD_OK|DDI_4LANES_OK|VBT_BDB43_OK|SSDT_INJECTED|FBLOC_3REG_OK|VFCT_PATCHED|GFX0_DOD_PATCHED] | EBS Calls=1 Retries=0 | ECAM=0xe0000000
+
+--- Live ACPI VFCT Object_Header ---
+  len=62084 dev_sup=0x0288 vb_sum8=0 vfct_sum8=0
+  dp(3)=[0x0008:0x3113, 0x0080:0x3213, 0x0200:0x310c] conn(3)=[0x3113, 0x3213, 0x310c] enc(3)
+
+--- PnP Display & Monitor ---
+  Display | AMD Radeon R9 M375X Series | OK | Problem=CM_PROB_NONE(0) | PCI\VEN_1002&DEV_6821&SUBSYS_0149106B&REV_83\4&2BA8DD7C&0&0008
+  Display | Intel(R) Iris(TM) Pro Graphics 5200 | OK | Problem=CM_PROB_NONE(0) | PCI\VEN_8086&DEV_0D26&SUBSYS_0148106B&REV_08\3&11583659&0&10
+  Monitor | Integrated Monitor (Color LCD) | OK | Problem=CM_PROB_NONE(0) | DISPLAY\APPA02F\4&29F6EEA4&0&UID265988
+
+--- Win32_VideoController ---
+  AMD Radeon R9 M375X Series | Status=OK Err=0 | Driver=27.20.15030.4000 | Mode=x@Hz | VRAM=2048MB
+  Intel(R) Iris(TM) Pro Graphics 5200 | Status=OK Err=0 | Driver=20.19.15.5171 | Mode=2880x1800@59Hz | VRAM=1024MB
+
+--- WMI Brightness ---
+  DISPLAY\APPA02F\4&29f6eea4&0&UID265988_0 | Current=100 Levels=101
+
+--- DXGI Adapter Order (IDXGIFactory6) ---
+  [UNSPECIFIED]
+    #0 Intel(R) Iris(TM) Pro Graphics 5200 (VEN=8086 DEV=0D26 LUID=0x00000000_00009385 VRAM=112MB Shared=2048MB)
+    #1 AMD Radeon R9 M375X Series (VEN=1002 DEV=6821 LUID=0x00000000_00007ddf VRAM=2027MB Shared=8130MB)
+    #2 Microsoft Basic Render Driver (VEN=1414 DEV=008C LUID=0x00000000_00009660 VRAM=0MB Shared=8130MB)
+  [MINIMUM_POWER]
+    #0 Intel(R) Iris(TM) Pro Graphics 5200 (VEN=8086 DEV=0D26 LUID=0x00000000_00009385 VRAM=112MB Shared=2048MB)
+    #1 AMD Radeon R9 M375X Series (VEN=1002 DEV=6821 LUID=0x00000000_00007ddf VRAM=2027MB Shared=8130MB)
+    #2 Microsoft Basic Render Driver (VEN=1414 DEV=008C LUID=0x00000000_00009660 VRAM=0MB Shared=8130MB)
+  [HIGH_PERFORMANCE]
+    #0 AMD Radeon R9 M375X Series (VEN=1002 DEV=6821 LUID=0x00000000_00007ddf VRAM=2027MB Shared=8130MB)
+    #1 Intel(R) Iris(TM) Pro Graphics 5200 (VEN=8086 DEV=0D26 LUID=0x00000000_00009385 VRAM=112MB Shared=2048MB)
+    #2 Microsoft Basic Render Driver (VEN=1414 DEV=008C LUID=0x00000000_00009660 VRAM=0MB Shared=8130MB)
+
+--- GPU Adapter Memory & Top Consumers ---
+  luid_0x00000000_0x00007ddf_phys_0 | dedicated usage = 1 MB
+  luid_0x00000000_0x00009385_phys_0 | dedicated usage = 0.1 MB
+  luid_0x00000000_0x00009660_phys_0 | dedicated usage = 0 MB
+  luid_0x00000000_0x00007ddf_phys_0 | shared usage = 0.5 MB
+  luid_0x00000000_0x00009385_phys_0 | shared usage = 509.5 MB
+  luid_0x00000000_0x00009660_phys_0 | shared usage = 0 MB
+  proc=dwm luid=0x00000000_0x00009385 Dedicated=0MB Shared=351.8MB
+  proc=Antigravity luid=0x00000000_0x00009385 Dedicated=0MB Shared=154MB
+  proc=csrss luid=0x00000000_0x00009385 Dedicated=0MB Shared=93.3MB
+  proc=WindowsTerminal luid=0x00000000_0x00009385 Dedicated=0MB Shared=72.4MB
+  proc=MacBreeze luid=0x00000000_0x00009385 Dedicated=0MB Shared=57.1MB
+  proc=explorer luid=0x00000000_0x00009385 Dedicated=0MB Shared=11.4MB
+
+--- Battery & Sleep States ---
+  PowerOnline=False Discharging=True DischargeRate=24976mW Voltage=11985mV Cap=64420mWh
+  The following sleep states are available on this system:
+      Standby (S3)
+      Hibernate
+      Hybrid Sleep
+      Fast Startup
+  The following sleep states are not available on this system:
+      Standby (S1)
+  	The system firmware does not support this standby state.
+      Standby (S2)
+  	The system firmware does not support this standby state.
+
+--- SNAPSHOT: BEFORE_EBS ---
+  HostBridge : DEVEN=0x0000003f (D2EN=1) HB80=0x00000000 PEG_CMD=0x0007
+  IGPU 00:02 : VID:DID=0x8086:0x0d26 CMD=0x0007 BAR0=0xb0000004 ASLS=0x78d01190 DDI_A=0x80000017 PWR2=0x40000000
+  AMD  01:00 : VID:DID=0x1002:0x6821 CMD=0x0007 BAR5=0xb0c00004 FB_LOC=0x007f0000 HDP=0x00000000 SURF=0x0:0x00000000
+  AMD  SMU7  : GRBM=0x00003028 PC0=0xffffffff FW=0xffffffff
+  GMUX       : sig=0x55aa disp=0x2 ddc=0x1 ext=0x1 pwr=0x3 brt=0x2ff
+
+--- SNAPSHOT: AFTER_EBS ---
+  HostBridge : DEVEN=0x0000003f (D2EN=1) HB80=0x00000000 PEG_CMD=0x0007
+  IGPU 00:02 : VID:DID=0x8086:0x0d26 CMD=0x0007 BAR0=0xb0000004 ASLS=0x78d01190 DDI_A=0x80000017 PWR2=0x40000000
+  AMD  01:00 : VID:DID=0x1002:0x6821 CMD=0x0007 BAR5=0xb0c00004 FB_LOC=0x007f0000 HDP=0x00000000 SURF=0x0:0x00000000
+  AMD  SMU7  : GRBM=0x00003028 PC0=0xffffffff FW=0xffffffff
+  GMUX       : sig=0x55aa disp=0x2 ddc=0x1 ext=0x1 pwr=0x3 brt=0x2ff
+
+=== DIFF: BEFORE_EBS  vs  AFTER_EBS (0 change(s)) ===
+  (100% IDENTICAL — ZERO HARDWARE DIFFERENCES)
+
+--- SNAPSHOT: POST_ACTION ---
+  HostBridge : DEVEN=0x0000003f (D2EN=1) HB80=0x00000000 PEG_CMD=0x0007
+  IGPU 00:02 : VID:DID=0x8086:0x0d26 CMD=0x0007 BAR0=0xb0000004 ASLS=0x78d01190 DDI_A=0x80000017 PWR2=0x40000000
+  AMD  01:00 : VID:DID=0x1002:0x6821 CMD=0x0007 BAR5=0xb0c00004 FB_LOC=0xf47ff400 HDP=0xf4000000 SURF=0xf4:0x00000000
+  AMD  SMU7  : GRBM=0x00003028 PC0=0xffffffff FW=0xffffffff
+  GMUX       : sig=0x55aa disp=0x2 ddc=0x1 ext=0x1 pwr=0x3 brt=0x2ff
+
+=== DIFF: AFTER_EBS  vs  POST_ACTION (3 change(s)) ===
+  AmdFbLoc: 0x007f0000 -> 0xf47ff400
+  AmdHdpBase: 0x00000000 -> 0xf4000000
+  AmdSurfHi: 0x00000000 -> 0x000000f4

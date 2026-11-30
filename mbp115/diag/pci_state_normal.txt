@@ -1,0 +1,324 @@
+﻿=== MacBookPro11,5 BOOT MODE: normal | 2026-11-30T17:18:01.1814547+01:00 ===
+
+=== SYSTEM / BIOS / CPU / OS SECURITY ===
+
+
+Manufacturer        : Apple Inc.
+Model               : MacBookPro11,5
+SystemSKUNumber     :  
+TotalPhysicalMemory : 17050050560
+
+
+Manufacturer      : Apple Inc.
+SMBIOSBIOSVersion : 195.0.0.0.0
+ReleaseDate       : 22. 7. 2019 2:00:00
+
+
+Name                      : Intel(R) Core(TM) i7-4870HQ CPU @ 2.50GHz
+NumberOfCores             : 4
+NumberOfLogicalProcessors : 8
+
+
+ProductName    : Windows 10 Pro
+DisplayVersion : 26H2
+CurrentBuild   : 26300
+UBR            : 9974
+SecureBootEnabled = 
+HVCI Enabled      = 
+
+=== WIN32_VIDEOCONTROLLER ===
+
+
+Name                   : AMD Radeon R9 M375X Series
+PNPDeviceID            : PCI\VEN_1002&DEV_6821&SUBSYS_0149106B&REV_83\4&2BA8DD7C&0&0008
+Status                 : OK
+ConfigManagerErrorCode : 0
+DriverVersion          : 27.20.15030.4000
+AdapterRAM             : 2147483648
+VideoModeDescription   : 2880 x 1800 x 4294967296 colors
+
+=== PNP DISPLAY & MONITOR ===
+
+Status      Problem ProblemCode FriendlyName               InstanceId                                                  
+------      ------- ----------- ------------               ----------                                                  
+OK     CM_PROB_NONE             AMD Radeon R9 M375X Series PCI\VEN_1002&DEV_6821&SUBSYS_0149106B&REV_83\4&2BA8DD7C&0...
+
+Status          Problem ProblemCode FriendlyName                   InstanceId                              
+------          ------- ----------- ------------                   ----------                              
+Unknown CM_PROB_PHANTOM             Generic Monitor                DISPLAY\DEFAULT_MONITOR\1&8713BCA&0&UID0
+OK         CM_PROB_NONE             Integrated Monitor (Color LCD) DISPLAY\APPA02F\5&2718B6DB&0&UID256     
+Unknown CM_PROB_PHANTOM             Integrated Monitor (Color LCD) DISPLAY\APPA02F\5&2718B6DB&0&UID0
+
+=== WMI MONITOR BRIGHTNESS (root\wmi) ===
+
+
+InstanceName      : DISPLAY\APPA02F\5&2718b6db&0&UID256_0
+Active            : True
+CurrentBrightness : 75
+Levels            : 101
+
+=== DETAILED GPU / BRIDGE / APPLE ACPI PNP PROPERTIES ===
+
+--- Apple SMC device [ACPI\APP0001\4&165A1466&0] ---
+Status=OK Problem=CM_PROB_NONE ProblemCode=
+  DEVPKEY_Device_HardwareIds = ACPI\VEN_APP&DEV_0001, ACPI\APP0001, *APP0001
+  DEVPKEY_Device_Driver = {4d36e97d-e325-11ce-bfc1-08002be10318}\0039
+  DEVPKEY_Device_BusNumber = 0
+  DEVPKEY_Device_PowerData = 38 00 00 00 04 00 00 00 09 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 04 00 00 00 04 00 00 00 04 00 00 00 00 00 00 00
+  DEVPKEY_Device_ProblemCode = 0
+  DEVPKEY_Device_HasProblem = False
+  DEVPKEY_Device_Stack = \Driver\ACPI
+  DEVPKEY_Device_BiosDeviceName = \_SB.PCI0.LPCB.SMC
+  DEVPKEY_Device_DriverDate = 02/23/2015 01:00:00
+  DEVPKEY_Device_DriverVersion = 5.1.4.0
+  DEVPKEY_Device_DriverDesc = Apple SMC device
+  DEVPKEY_Device_DriverInfPath = oem7.inf
+  DEVPKEY_Device_DriverInfSection = NullDeviceInstall.NT
+  DEVPKEY_Device_MatchingDeviceId = ACPI\APP0001
+  DEVPKEY_Device_DriverProvider = Apple Inc.
+  DEVPKEY_Device_DriverRank = 16711681
+
+--- Apple panel backlight [ACPI\APP0002\E] ---
+Status=OK Problem=CM_PROB_NONE ProblemCode=
+  DEVPKEY_Device_HardwareIds = ACPI\VEN_APP&DEV_0002, ACPI\APP0002, *APP0002
+  DEVPKEY_Device_Driver = {4d36e97d-e325-11ce-bfc1-08002be10318}\0042
+  DEVPKEY_Device_BusNumber = 0
+  DEVPKEY_Device_Address = 0
+  DEVPKEY_Device_PowerData = 38 00 00 00 04 00 00 00 09 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 04 00 00 00 04 00 00 00 04 00 00 00 00 00 00 00
+  DEVPKEY_Device_ProblemCode = 0
+  DEVPKEY_Device_HasProblem = False
+  DEVPKEY_Device_Stack = \Driver\ACPI
+  DEVPKEY_Device_BiosDeviceName = \_SB.PNLF
+  DEVPKEY_Device_DriverDate = 02/23/2015 01:00:00
+  DEVPKEY_Device_DriverVersion = 5.1.4.0
+  DEVPKEY_Device_DriverDesc = Apple panel backlight
+  DEVPKEY_Device_DriverInfPath = oem7.inf
+  DEVPKEY_Device_DriverInfSection = NullDeviceInstall.NT
+  DEVPKEY_Device_MatchingDeviceId = ACPI\APP0002
+  DEVPKEY_Device_DriverProvider = Apple Inc.
+  DEVPKEY_Device_DriverRank = 16711681
+
+--- Apple graphics mux [ACPI\APP000B\4&165A1466&0] ---
+Status=OK Problem=CM_PROB_NONE ProblemCode=
+  DEVPKEY_Device_HardwareIds = ACPI\VEN_APP&DEV_000B, ACPI\APP000B, *APP000B
+  DEVPKEY_Device_Driver = {4d36e97d-e325-11ce-bfc1-08002be10318}\0041
+  DEVPKEY_Device_BusNumber = 0
+  DEVPKEY_Device_PowerData = 38 00 00 00 04 00 00 00 89 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 04 00 00 00 04 00 00 00 04 00 00 00 04 00 00 00
+  DEVPKEY_Device_ProblemCode = 0
+  DEVPKEY_Device_HasProblem = False
+  DEVPKEY_Device_Stack = \Driver\ACPI
+  DEVPKEY_Device_BiosDeviceName = \_SB.PCI0.LPCB.GMUX
+  DEVPKEY_Device_DriverDate = 02/23/2015 01:00:00
+  DEVPKEY_Device_DriverVersion = 5.1.4.0
+  DEVPKEY_Device_DriverDesc = Apple graphics mux
+  DEVPKEY_Device_DriverInfPath = oem7.inf
+  DEVPKEY_Device_DriverInfSection = NullDeviceInstall.NT
+  DEVPKEY_Device_MatchingDeviceId = ACPI\APP000B
+  DEVPKEY_Device_DriverProvider = Apple Inc.
+  DEVPKEY_Device_DriverRank = 16711681
+
+--- AMD High Definition Audio Device [HDAUDIO\FUNC_01&VEN_1002&DEV_AA01&SUBSYS_00AA0100&REV_1003\5&22B71F70&0&0001] ---
+Status=OK Problem=CM_PROB_NONE ProblemCode=
+  DEVPKEY_Device_HardwareIds = HDAUDIO\FUNC_01&VEN_1002&DEV_AA01&SUBSYS_00AA0100&REV_1003, HDAUDIO\FUNC_01&VEN_1002&DEV_AA01&SUBSYS_00AA0100
+  DEVPKEY_Device_Service = AtiHDAudioService
+  DEVPKEY_Device_Driver = {4d36e96c-e325-11ce-bfc1-08002be10318}\0000
+  DEVPKEY_Device_LocationInfo = Internal High Definition Audio Bus
+  DEVPKEY_Device_BusNumber = 0
+  DEVPKEY_Device_Address = 1
+  DEVPKEY_Device_PowerData = 38 00 00 00 04 00 00 00 09 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 04 00 00 00 04 00 00 00 04 00 00 00 04 00 00 00 04 00 00 00 00 00 00 00
+  DEVPKEY_Device_ProblemCode = 0
+  DEVPKEY_Device_HasProblem = False
+  DEVPKEY_Device_Stack = \Driver\ksthunk, \Driver\AtiHDAudioService, \Driver\HDAudBus
+  DEVPKEY_Device_DriverDate = 07/27/2023 02:00:00
+  DEVPKEY_Device_DriverVersion = 10.0.1.30
+  DEVPKEY_Device_DriverDesc = AMD High Definition Audio Device
+  DEVPKEY_Device_DriverInfPath = oem71.inf
+  DEVPKEY_Device_DriverInfSection = HDAudioInstallwNxt
+  DEVPKEY_Device_MatchingDeviceId = HDAUDIO\FUNC_01&VEN_1002&DEV_AA01&SUBSYS_00AA0100&REV_1003
+  DEVPKEY_Device_DriverProvider = Advanced Micro Devices
+  DEVPKEY_Device_DriverRank = 16711680
+
+--- AMD Radeon R9 M375X Series [PCI\VEN_1002&DEV_6821&SUBSYS_0149106B&REV_83\4&2BA8DD7C&0&0008] ---
+Status=OK Problem=CM_PROB_NONE ProblemCode=
+  DEVPKEY_Device_HardwareIds = PCI\VEN_1002&DEV_6821&SUBSYS_0149106B&REV_83, PCI\VEN_1002&DEV_6821&SUBSYS_0149106B, PCI\VEN_1002&DEV_6821&CC_030000, PCI\VEN_1002&DEV_6821&CC_0300
+  DEVPKEY_Device_Service = amdkmdag
+  DEVPKEY_Device_Driver = {4d36e968-e325-11ce-bfc1-08002be10318}\0000
+  DEVPKEY_Device_LocationInfo = PCI bus 1, device 0, function 0
+  DEVPKEY_Device_BusNumber = 1
+  DEVPKEY_Device_Address = 0
+  DEVPKEY_Device_PowerData = 38 00 00 00 01 00 00 00 8F 00 00 00 00 00 00 00 02 00 00 00 64 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 04 00 00 00 04 00 00 00 04 00 00 00 04 00 00 00
+  DEVPKEY_Device_ProblemCode = 0
+  DEVPKEY_Device_HasProblem = False
+  DEVPKEY_Device_Stack = \Driver\amdkmdag, \Driver\ACPI, \Driver\pci
+  DEVPKEY_Device_BiosDeviceName = \_SB.PCI0.PEG0.GFX0
+  DEVPKEY_Device_DriverDate = 10/04/2023 02:00:00
+  DEVPKEY_Device_DriverVersion = 27.20.15030.4000
+  DEVPKEY_Device_DriverDesc = AMD Radeon R9 M375X Series
+  DEVPKEY_Device_DriverInfPath = oem59.inf
+  DEVPKEY_Device_DriverInfSection = ati2mtag_R577
+  DEVPKEY_Device_MatchingDeviceId = pci\ven_1002&dev_6821&rev_83
+  DEVPKEY_Device_DriverProvider = Advanced Micro Devices, Inc.
+  DEVPKEY_Device_DriverRank = 13574144
+
+--- High Definition Audio Bus [PCI\VEN_1002&DEV_AAB0&SUBSYS_0149106B&REV_00\4&2BA8DD7C&0&0108] ---
+Status=OK Problem=CM_PROB_NONE ProblemCode=
+  DEVPKEY_Device_HardwareIds = PCI\VEN_1002&DEV_AAB0&SUBSYS_0149106B&REV_00, PCI\VEN_1002&DEV_AAB0&SUBSYS_0149106B, PCI\VEN_1002&DEV_AAB0&CC_040300, PCI\VEN_1002&DEV_AAB0&CC_0403
+  DEVPKEY_Device_Service = HDAudBus
+  DEVPKEY_Device_Driver = {4d36e97d-e325-11ce-bfc1-08002be10318}\0032
+  DEVPKEY_Device_LocationInfo = PCI bus 1, device 0, function 1
+  DEVPKEY_Device_BusNumber = 1
+  DEVPKEY_Device_Address = 1
+  DEVPKEY_Device_PowerData = 38 00 00 00 01 00 00 00 0F 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 04 00 00 00 04 00 00 00 04 00 00 00 00 00 00 00
+  DEVPKEY_Device_ProblemCode = 0
+  DEVPKEY_Device_HasProblem = False
+  DEVPKEY_Device_Stack = \Driver\HDAudBus, \Driver\ACPI, \Driver\pci
+  DEVPKEY_Device_BiosDeviceName = \_SB.PCI0.PEG0.HDAU
+  DEVPKEY_Device_DriverDate = 09/14/2022 02:00:00
+  DEVPKEY_Device_DriverVersion = 22.20.0.1
+  DEVPKEY_Device_DriverDesc = High Definition Audio Bus
+  DEVPKEY_Device_DriverInfPath = oem63.inf
+  DEVPKEY_Device_DriverInfSection = amdafd_Install
+  DEVPKEY_Device_MatchingDeviceId = PCI\VEN_1002&CC_040300
+  DEVPKEY_Device_DriverProvider = AMD
+  DEVPKEY_Device_DriverRank = 16719874
+
+--- PCI Express Root Port [PCI\VEN_8086&DEV_0D01&SUBSYS_0148106B&REV_08\3&11583659&0&08] ---
+Status=OK Problem=CM_PROB_NONE ProblemCode=
+  DEVPKEY_Device_HardwareIds = PCI\VEN_8086&DEV_0D01&SUBSYS_0148106B&REV_08, PCI\VEN_8086&DEV_0D01&SUBSYS_0148106B, PCI\VEN_8086&DEV_0D01&CC_060400, PCI\VEN_8086&DEV_0D01&CC_0604
+  DEVPKEY_Device_Service = pci
+  DEVPKEY_Device_Driver = {4d36e97d-e325-11ce-bfc1-08002be10318}\0014
+  DEVPKEY_Device_LocationInfo = PCI bus 0, device 1, function 0
+  DEVPKEY_Device_BusNumber = 0
+  DEVPKEY_Device_Address = 65536
+  DEVPKEY_Device_PowerData = 38 00 00 00 01 00 00 00 89 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 04 00 00 00 04 00 00 00 04 00 00 00 04 00 00 00
+  DEVPKEY_Device_ProblemCode = 0
+  DEVPKEY_Device_HasProblem = False
+  DEVPKEY_Device_Stack = \Driver\pci, \Driver\ACPI, \Driver\pci
+  DEVPKEY_Device_BiosDeviceName = \_SB.PCI0.PEG0
+  DEVPKEY_Device_DriverDate = 06/21/2006 02:00:00
+  DEVPKEY_Device_DriverVersion = 10.0.26100.9974
+  DEVPKEY_Device_DriverDesc = PCI Express Root Port
+  DEVPKEY_Device_DriverInfPath = pci.inf
+  DEVPKEY_Device_DriverInfSection = PCI_BRIDGE
+  DEVPKEY_Device_MatchingDeviceId = PCI\CC_0604&DT_4
+  DEVPKEY_Device_DriverProvider = Microsoft
+  DEVPKEY_Device_DriverRank = 16719879
+
+--- PCI standard host CPU bridge [PCI\VEN_8086&DEV_0D04&SUBSYS_0148106B&REV_08\3&11583659&0&00] ---
+Status=OK Problem=CM_PROB_NONE ProblemCode=
+  DEVPKEY_Device_HardwareIds = PCI\VEN_8086&DEV_0D04&SUBSYS_0148106B&REV_08, PCI\VEN_8086&DEV_0D04&SUBSYS_0148106B, PCI\VEN_8086&DEV_0D04&CC_060000, PCI\VEN_8086&DEV_0D04&CC_0600
+  DEVPKEY_Device_Driver = {4d36e97d-e325-11ce-bfc1-08002be10318}\0013
+  DEVPKEY_Device_LocationInfo = PCI bus 0, device 0, function 0
+  DEVPKEY_Device_BusNumber = 0
+  DEVPKEY_Device_Address = 0
+  DEVPKEY_Device_PowerData = 38 00 00 00 01 00 00 00 09 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 04 00 00 00 04 00 00 00 04 00 00 00 00 00 00 00
+  DEVPKEY_Device_ProblemCode = 0
+  DEVPKEY_Device_HasProblem = False
+  DEVPKEY_Device_Stack = \Driver\ACPI, \Driver\pci
+  DEVPKEY_Device_BiosDeviceName = \_SB.PCI0.MCHC
+  DEVPKEY_Device_DriverDate = 06/21/2006 02:00:00
+  DEVPKEY_Device_DriverVersion = 10.0.26100.9974
+  DEVPKEY_Device_DriverDesc = PCI standard host CPU bridge
+  DEVPKEY_Device_DriverInfPath = machine.inf
+  DEVPKEY_Device_DriverInfSection = NO_DRV
+  DEVPKEY_Device_MatchingDeviceId = PCI\CC_0600
+  DEVPKEY_Device_DriverProvider = Microsoft
+  DEVPKEY_Device_DriverRank = 16719878
+
+--- PCI Express Root Port [PCI\VEN_8086&DEV_0D05&SUBSYS_0148106B&REV_08\3&11583659&0&09] ---
+Status=OK Problem=CM_PROB_NONE ProblemCode=
+  DEVPKEY_Device_HardwareIds = PCI\VEN_8086&DEV_0D05&SUBSYS_0148106B&REV_08, PCI\VEN_8086&DEV_0D05&SUBSYS_0148106B, PCI\VEN_8086&DEV_0D05&CC_060400, PCI\VEN_8086&DEV_0D05&CC_0604
+  DEVPKEY_Device_Service = pci
+  DEVPKEY_Device_Driver = {4d36e97d-e325-11ce-bfc1-08002be10318}\0015
+  DEVPKEY_Device_LocationInfo = PCI bus 0, device 1, function 1
+  DEVPKEY_Device_BusNumber = 0
+  DEVPKEY_Device_Address = 65537
+  DEVPKEY_Device_PowerData = 38 00 00 00 01 00 00 00 89 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 04 00 00 00 04 00 00 00 04 00 00 00 04 00 00 00
+  DEVPKEY_Device_ProblemCode = 0
+  DEVPKEY_Device_HasProblem = False
+  DEVPKEY_Device_Stack = \Driver\pci, \Driver\ACPI, \Driver\pci
+  DEVPKEY_Device_BiosDeviceName = \_SB.PCI0.PEG1
+  DEVPKEY_Device_DriverDate = 06/21/2006 02:00:00
+  DEVPKEY_Device_DriverVersion = 10.0.26100.9974
+  DEVPKEY_Device_DriverDesc = PCI Express Root Port
+  DEVPKEY_Device_DriverInfPath = pci.inf
+  DEVPKEY_Device_DriverInfSection = PCI_BRIDGE
+  DEVPKEY_Device_MatchingDeviceId = PCI\CC_0604&DT_4
+  DEVPKEY_Device_DriverProvider = Microsoft
+  DEVPKEY_Device_DriverRank = 16719879
+
+--- PCI Express Root Port [PCI\VEN_8086&DEV_0D09&SUBSYS_0148106B&REV_08\3&11583659&0&0A] ---
+Status=OK Problem=CM_PROB_NONE ProblemCode=
+  DEVPKEY_Device_HardwareIds = PCI\VEN_8086&DEV_0D09&SUBSYS_0148106B&REV_08, PCI\VEN_8086&DEV_0D09&SUBSYS_0148106B, PCI\VEN_8086&DEV_0D09&CC_060400, PCI\VEN_8086&DEV_0D09&CC_0604
+  DEVPKEY_Device_Service = pci
+  DEVPKEY_Device_Driver = {4d36e97d-e325-11ce-bfc1-08002be10318}\0016
+  DEVPKEY_Device_LocationInfo = PCI bus 0, device 1, function 2
+  DEVPKEY_Device_BusNumber = 0
+  DEVPKEY_Device_Address = 65538
+  DEVPKEY_Device_PowerData = 38 00 00 00 01 00 00 00 89 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 04 00 00 00 04 00 00 00 04 00 00 00 04 00 00 00
+  DEVPKEY_Device_ProblemCode = 0
+  DEVPKEY_Device_HasProblem = False
+  DEVPKEY_Device_Stack = \Driver\pci, \Driver\ACPI, \Driver\pci
+  DEVPKEY_Device_BiosDeviceName = \_SB.PCI0.PEG2
+  DEVPKEY_Device_DriverDate = 06/21/2006 02:00:00
+  DEVPKEY_Device_DriverVersion = 10.0.26100.9974
+  DEVPKEY_Device_DriverDesc = PCI Express Root Port
+  DEVPKEY_Device_DriverInfPath = pci.inf
+  DEVPKEY_Device_DriverInfSection = PCI_BRIDGE
+  DEVPKEY_Device_MatchingDeviceId = PCI\CC_0604&DT_4
+  DEVPKEY_Device_DriverProvider = Microsoft
+  DEVPKEY_Device_DriverRank = 16719879
+
+=== ALLOCATED RESOURCES (MEMORY / IO / IRQ) ===
+
+=== POWERCFG /A & BATTERY ===
+The following sleep states are available on this system:
+    Standby (S3)
+    Hibernate
+    Hybrid Sleep
+    Fast Startup
+
+The following sleep states are not available on this system:
+    Standby (S1)
+	The system firmware does not support this standby state.
+
+    Standby (S2)
+	The system firmware does not support this standby state.
+
+    Standby (S0 Low Power Idle)
+	The system firmware does not support this standby state.
+
+
+Name                     : bq20z45189ABCDEF0123456789ABCDE
+BatteryStatus            : 2
+EstimatedChargeRemaining : 58
+DesignCapacity           :
+
+=== PHYSICAL DISKS & VOLUMES ===
+
+Number FriendlyName         BusType PartitionStyle SizeGB IsSystem IsBoot UniqueId                                     
+------ ------------         ------- -------------- ------ -------- ------ --------                                     
+     0 APPLE SSD SM0256F    SATA    GPT            233,76     True   True 5002536855584D30                             
+     1 APPLE SD Card Reader USB     RAW                 0    False  False USBSTOR\DISK&VEN_APPLE&PROD_SD_CARD_READER...
+     2 VendorC ProductCode  USB     GPT              29,3    False  False USBSTOR\DISK&VEN_VENDORC&PROD_PRODUCTCODE&...
+
+DiskNumber PartitionNumber DriveLetter Type     SizeGB
+---------- --------------- ----------- ----     ------
+         0               1             System      0,2
+         0               2             Reserved   0,02
+         0               3           C Basic    232,68
+         0               4             Recovery   0,87
+         2               1           D Basic       5,9
+         2               2             System        0
+         2               3           E Basic         0
+         2               4             Unknown   23,39
+
+DriveLetter FileSystemLabel FileSystemType DriveType SizeGB
+----------- --------------- -------------- --------- ------
+          C                 NTFS           Fixed     232,68
+            ESP             FAT            Removable      0
+          E                 Unknown        Removable      0
+          D                 Unknown        Removable      0
+                            FAT32          Fixed       0,19
+                            NTFS           Fixed       0,87
+          F                 Unknown        Removable      0

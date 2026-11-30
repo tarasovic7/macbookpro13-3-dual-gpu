@@ -1,0 +1,25 @@
+﻿=== ACPI TABLE INVENTORY (normal) | 2026-11-30T17:18:01.1687467+01:00 ===
+VFCT present : True
+DMAR present : True
+MCFG present : True
+
+apic.dat                        188 bytes
+dmar.dat                        136 bytes
+dsdt.dat                      29489 bytes
+ecdt.dat                         83 bytes
+facp.dat                        244 bytes
+hpet.dat                         56 bytes
+mcfg.dat                         60 bytes
+sbst.dat                         48 bytes
+ssdt.dat                         36 bytes
+ssdt1.dat                        36 bytes
+ssdt2.dat                        50 bytes
+ssdt3.dat                     34522 bytes
+ssdt4.dat                       184 bytes
+ssdt5.dat                      2683 bytes
+ssdt6.dat                       833 bytes
+ssdt7.dat                      6585 bytes
+ssdt8.dat                      1593 bytes
+ssdt9.dat                      3095 bytes
+vfct.dat                      62084 bytes
+xsdt.dat                        180 bytes

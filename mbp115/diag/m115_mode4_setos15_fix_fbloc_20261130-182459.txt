@@ -1,0 +1,54 @@
+=== MacBookPro11,5 M115 X-Ray Report (mode4_setos15_fix_fbloc) ===
+Version=1  Mode=4  Flags=0x0000004F [BEFORE_EBS|AFTER_EBS|POST_ACTION|SETOS_CALLED|FBLOC_WRITTEN]
+ChecksumOK=True (sum8=0)  EBS Calls=1  Retries=0
+ECAM=0xE0000000  AMD MMIO BAR2=0xB0C00000
+GMUX Ver=0x04001400  MaxBrightness=0x000003FF
+Apple NVRAM gpu-power-prefs: Status=0x0000000F Val=0xFFFFFFFF
+OpRegionSig='IntelGraphicsMem'  VbtSig='$VBT HASWELL    '
+
+--- Key Registers (BeforeEbs -> AfterEbs) ---
+  HostBridge +0x54 DEVEN : 0x0000003F -> 0x0000003F
+  HostBridge +0x58 PAVPC : 0x7F900017 -> 0x7F900017
+  HostBridge +0x80 HB80  : 0x00000000 -> 0x00000000
+  00:02.0 VID:DID        : 0x0D268086 -> 0x0D268086
+  00:02.0 CMD            : 0x00900007 -> 0x00900007
+  00:02.0 BAR0 / BAR2    : 0xB0000004 / 0xA000000C -> 0xB0000004 / 0xA000000C
+  00:02.0 ASLS (+0xFC)   : 0x78D01190 -> 0x78D01190
+  01:00.0 VID:DID / CMD  : 0x68211002 / 0x00100007 -> 0x68211002 / 0x00100007
+  AMD CONFIG_MEMSIZE(0x150A): 0x00000800 -> 0x00000800
+  AMD CONFIG_APER_SIZE(0x150C): 0x00000100 -> 0x00000100
+  AMD BIF_FB_EN(0x1524)     : 0x00000003 -> 0x00000003
+  AMD MC_VM_FB_LOC(0x0809)  : 0x007F0000 -> 0x007F0000
+  AMD GRBM_STATUS(0x2004)   : 0x00003028 -> 0x00003028
+  GMUX ProbeSig          : 0x000055AA -> 0x000055AA
+  GMUX 0x10_DISP         : 0x00000003 -> 0x00000003
+  GMUX 0x14_IRQ_EN       : 0x00000000 -> 0x00000000
+  GMUX 0x16_IRQ_ST       : 0x00000005 -> 0x00000005
+  GMUX 0x28_DDC          : 0x00000002 -> 0x00000002
+  GMUX 0x40_EXT          : 0x00000001 -> 0x00000001
+  GMUX 0x50_PWR          : 0x00000003 -> 0x00000003
+  GMUX 0x74_BRIGHT       : 0x000002FF -> 0x000002FF
+  IOMMU_0(IGPU) GSTS     : 0x0000000000000000 -> 0x0000000000000000
+  IOMMU_0(IGPU) RTADDR   : 0x0000000000000000 -> 0x0000000000000000
+  IOMMU_0(IGPU) FSTS     : 0x0000000000000000 -> 0x0000000000000000
+  IOMMU_1(ALL)  GSTS     : 0x00000000C3000000 -> 0x0000000041000000
+  IOMMU_1(ALL)  RTADDR   : 0x0000000078F86000 -> 0x0000000078F86000
+  IOMMU_1(ALL)  FSTS     : 0x0000000000000000 -> 0x0000000000000000
+
+--- ALL DIFFS: BeforeEbs -> AfterEbs ---
+  IOMMU_1(ALL)  GSTS                : 0x00000000C3000000 -> 0x0000000041000000
+  AmdExtra[VGA_0x0394]              : 0x200002C0 -> 0x200000C0
+
+--- ALL DIFFS: AfterEbs -> PostAction ---
+  AmdPci[+0x60]                     : 0x00092930 -> 0x00292930
+  MC_VM_FB_LOC(0x0809)              : 0x007F0000 -> 0xF47FF400
+  AmdExtra[MC_VM[0x0809]]           : 0x007F0000 -> 0xF47FF400
+  AmdExtra[HDP[0x0b01]]             : 0x00000000 -> 0xF4000000
+  AmdExtra[VGA_0x0394]              : 0x200000C0 -> 0x200002C0
+  AmdExtra[DCE_0x1A07]              : 0x00000000 -> 0x000000F4
+
+--- Windows Live Display PnP ---
+Status              Problem ProblemCode FriendlyName                    InstanceId                                     
+------              ------- ----------- ------------                    ----------                                     
+OK             CM_PROB_NONE             AMD Radeon R9 M375X Series      PCI\VEN_1002&DEV_6821&SUBSYS_0149106B&REV_83...
+Error  CM_PROB_FAILED_START             Microsoft Basic Display Adapter PCI\VEN_8086&DEV_0D26&SUBSYS_0148106B&REV_08...
