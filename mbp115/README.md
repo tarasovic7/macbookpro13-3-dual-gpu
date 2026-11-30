@@ -60,6 +60,7 @@ Portovanie výskumu a UEFI/ACPI postupu z [`MacBookPro13,3` Dual-GPU Hack](../RE
 | [`scripts/usb_refind/refind_internal_mbp115.conf`](scripts/usb_refind/refind_internal_mbp115.conf) | Čistá 3-režimová konfigurácia rEFInd pre interný SSD ESP |
 | [`scripts/set_igpu.sh`](scripts/set_igpu.sh) & [`scripts/bless_refind.sh`](scripts/bless_refind.sh) | Pomocné skripty pre Apple Internet Recovery (`Cmd+Option+R`): zápis `gpu-power-prefs` a prípadný `bless` interného `refind_x64.efi` |
 | [`scripts/Run-MBP115-Phase0.ps1`](scripts/Run-MBP115-Phase0.ps1) & [`scripts/Check-MBP115-Events.ps1`](scripts/Check-MBP115-Events.ps1) | Read-only ACPI/PCI forenzika a kontrola Event Log / NVRAM / Fast Startup |
+| [`scripts/Setup-MBP115-Windows11.ps1`](scripts/Setup-MBP115-Windows11.ps1) | Idempotentný (Ansible-style) runbook: export offline balíka ovládačov, nastavenie čistého Windows 11 a zámok GPU voči Windows Update |
 | [`tools/MBP115Hotkeys.cs`](tools/MBP115Hotkeys.cs) | Voliteľná bez-driverová C# RawInput/WMI diagnostika a sonda klávesnice (`--probe`) |
 
 ### Overené režimy na `MacBookPro11,5`
@@ -98,3 +99,29 @@ Portovanie výskumu a UEFI/ACPI postupu z [`MacBookPro13,3` Dual-GPU Hack](../RE
    reboot
    ```
 4. **Návrat späť / odinštalovanie:** spusti `powershell -ExecutionPolicy Bypass -File .\mbp115\scripts\Install-MBP115-InternalESP.ps1 -Uninstall` (vráti `{bootmgr}` a zmaže `\EFI\refind\`) a pri štarte podrž **`Cmd + Option + P + R`** (Reset NVRAM).
+
+---
+
+## 5. Idempotentný provisioning čistého Windows 11 & zámok GPU aktualizácií
+
+Skript [`scripts/Setup-MBP115-Windows11.ps1`](scripts/Setup-MBP115-Windows11.ps1) funguje ako lokálny idempotentný runbook (`[OK]` / `[CHANGED]` / `[DRIFT]`):
+
+1. **Jednorazový export aktuálne fungujúcich ovládačov na USB kľúč (`REFIND_USB:\MBP115_DRIVER_BUNDLE`):**
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\mbp115\scripts\Setup-MBP115-Windows11.ps1 -ExportDriverBundle
+   ```
+   *(Zálohuje všetky aktuálne OEM ovládače vrátane AMD `31.0.22002.14`, Intel `20.19.15.5171`, Precision Touchpadu, Cirrus Audio, Broadcom Wi-Fi aj zladenej klávesnice `6.0.6136`.)*
+2. **Zablokovanie Intel (`0D26`) a AMD (`6821`) ovládačov proti Windows Update:**
+   ```powershell
+   # Zamknúť len GPU Hardware IDs (10 záznamov v DeviceInstall\Restrictions\DenyDeviceIDs)
+   powershell -ExecutionPolicy Bypass -File .\mbp115\scripts\Setup-MBP115-Windows11.ps1 -LockGpuUpdates
+
+   # Kedykoľvek v budúcnosti odomknúť:
+   powershell -ExecutionPolicy Bypass -File .\mbp115\scripts\Setup-MBP115-Windows11.ps1 -UnlockGpuUpdates
+   ```
+3. **Automatické nastavenie novej / čistej inštalácie Windows 11 v jednom kroku:**
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\mbp115\scripts\Setup-MBP115-Windows11.ps1 -ApplyAll
+   ```
+   *(Vypne Fast Startup, nastaví `hidserv`, obnoví offline balík ovládačov alebo stiahne Intel WHQL `20.19.15.5171`, nainštaluje Boot Camp `6.0.6136` bez zásahu do GPU, zladí klávesnicu, prípadne s `-InstallInternalEsp` nasadí rEFInd na interný SSD a na záver zamkne GPU voči Windows Update.)*
+4. **Dry-run audit bez akýchkoľvek zmien:** `powershell -ExecutionPolicy Bypass -File .\mbp115\scripts\Setup-MBP115-Windows11.ps1 -Check`
