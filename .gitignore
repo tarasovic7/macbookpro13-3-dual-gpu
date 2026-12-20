@@ -32,6 +32,7 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+scripts/usb_refind/usb_payload/
 
 # MacBookPro11,5 local dumps, binaries & downloaded rEFInd payload
 mbp115/diag/**/*.bin

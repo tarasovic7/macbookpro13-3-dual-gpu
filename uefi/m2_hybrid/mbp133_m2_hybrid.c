@@ -188,6 +188,7 @@ typedef struct {
 #define M2_FLAG_DDI_POST_EBS_FIX    (1u << 10)
 #define M2_FLAG_VFCT_PATCHED        (1u << 11)
 #define M2_FLAG_GFX0_DOD_PATCHED    (1u << 12)
+#define M2_FLAG_HWP_PATCHED         (1u << 13)
 
 #define ACPI_HDR_SIZE               36u
 #define ACPI_HDR_LEN                4u
@@ -360,6 +361,13 @@ static UINT32 rd32(const UINT8 *p) {
          | ((UINT32)p[3] << 24);
 }
 
+static void wr32(UINT8 *p, UINT32 v) {
+    p[0] = (UINT8)(v & 0xFFu);
+    p[1] = (UINT8)((v >> 8) & 0xFFu);
+    p[2] = (UINT8)((v >> 16) & 0xFFu);
+    p[3] = (UINT8)((v >> 24) & 0xFFu);
+}
+
 static UINT64 rd64(const UINT8 *p) {
     return (UINT64)rd32(p) | ((UINT64)rd32(p + 4) << 32);
 }
@@ -518,6 +526,66 @@ static inline UINT32 mmio_r32(UINT64 addr) {
 
 static inline void mmio_w32(UINT64 addr, UINT32 v) {
     *(volatile UINT32 *)(UINTN)addr = v;
+}
+
+static inline void cpuid_query(UINT32 leaf, UINT32 *eax, UINT32 *ebx, UINT32 *ecx, UINT32 *edx) {
+    UINT32 a, b, c, d;
+    __asm__ __volatile__("cpuid"
+                         : "=a"(a), "=b"(b), "=c"(c), "=d"(d)
+                         : "a"(leaf), "c"(0u));
+    if (eax) *eax = a;
+    if (ebx) *ebx = b;
+    if (ecx) *ecx = c;
+    if (edx) *edx = d;
+}
+
+static inline UINT64 msr_read(UINT32 msr) {
+    UINT32 lo, hi;
+    __asm__ __volatile__("rdmsr" : "=a"(lo), "=d"(hi) : "c"(msr));
+    return ((UINT64)hi << 32) | (UINT64)lo;
+}
+
+static void LogCpuHwpState(LOG_BUF *L) {
+    UINT32 max_leaf = 0, ebx = 0, ecx = 0, edx = 0;
+    cpuid_query(0u, &max_leaf, &ebx, &ecx, &edx);
+
+    UINT32 eax6 = 0, ecx6 = 0;
+    if (max_leaf >= 6u) {
+        cpuid_query(6u, &eax6, &ebx, &ecx6, &edx);
+    }
+    UINT32 hwp_sup = (eax6 >> 7) & 1u;
+    UINT32 epp_sup = (eax6 >> 10) & 1u;
+
+    UINT64 misc_en  = msr_read(0x1A0u);
+    UINT64 misc_pm  = msr_read(0x1AAu);
+    UINT64 cst_cfg  = msr_read(0x0E2u);
+
+    log_str(L, "  [CPU/HWP] CPUID.06H EAX=0x"); log_hex(L, eax6, 8);
+    log_str(L, " ECX=0x"); log_hex(L, ecx6, 8);
+    log_str(L, " HWP_SUP="); log_dec(L, hwp_sup);
+    log_str(L, " EPP_SUP="); log_dec(L, epp_sup);
+    log_nl(L);
+
+    log_str(L, "  [CPU/HWP] MSR_1A0=0x"); log_hex(L, misc_en, 16);
+    log_str(L, " (EIST="); log_dec(L, (UINT32)((misc_en >> 16) & 1ULL));
+    log_str(L, " TURBO_DIS="); log_dec(L, (UINT32)((misc_en >> 38) & 1ULL));
+    log_str(L, ") MSR_1AA=0x"); log_hex(L, misc_pm, 16);
+    log_str(L, " MSR_E2=0x"); log_hex(L, cst_cfg, 16);
+    log_nl(L);
+
+    if (hwp_sup != 0u) {
+        UINT64 pm_en = msr_read(0x770u);
+        log_str(L, "  [CPU/HWP] IA32_PM_ENABLE(0x770)=0x"); log_hex(L, pm_en, 16);
+        if ((pm_en & 1ULL) != 0ULL) {
+            UINT64 hwp_cap = msr_read(0x771u);
+            UINT64 hwp_req = msr_read(0x774u);
+            log_str(L, " CAP(0x771)=0x"); log_hex(L, hwp_cap, 16);
+            log_str(L, " REQ(0x774)=0x"); log_hex(L, hwp_req, 16);
+        } else {
+            log_str(L, " (HWP not enabled yet; skipping 0x771/0x774 to avoid #GP)");
+        }
+        log_nl(L);
+    }
 }
 
 static UINT32 pci_rd32(UINT8 bus, UINT8 dev, UINT8 func, UINT8 off) {
@@ -1648,9 +1716,227 @@ static UINT8 *PatchPeg0Gfx0Dod(EFI_BOOT_SERVICES *BS, const UINT8 *orig_peg, LOG
     return new_peg;
 }
 
+static BOOLEAN ReadAmlInt(const UINT8 *buf, UINTN len, UINTN *pos, UINT64 *out) {
+    if (*pos >= len) return FALSE;
+    UINT8 op = buf[*pos];
+    if (op == 0x00u) { *out = 0u; (*pos)++; return TRUE; }
+    if (op == 0x01u) { *out = 1u; (*pos)++; return TRUE; }
+    if (op == 0x0Au && *pos + 2u <= len) {
+        *out = (UINT64)buf[*pos + 1u];
+        *pos += 2u;
+        return TRUE;
+    }
+    if (op == 0x0Bu && *pos + 3u <= len) {
+        *out = (UINT64)rd16(buf + *pos + 1u);
+        *pos += 3u;
+        return TRUE;
+    }
+    if (op == 0x0Cu && *pos + 5u <= len) {
+        *out = (UINT64)rd32(buf + *pos + 1u);
+        *pos += 5u;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+static void DumpCpuSsdtSubtable(EFI_BOOT_SERVICES *BS, EFI_HANDLE ImageHandle,
+                                const UINT8 *cpu_ssdt, UINTN c_len,
+                                const char *name8, CHAR16 *usb_path,
+                                BOOLEAN DoDump, LOG_BUF *L) {
+    UINTN found = 0u;
+    for (UINTN i = ACPI_HDR_SIZE; i + 10u <= c_len; i++) {
+        if (cpu_ssdt[i] == 0x0Du && ascii_eq_n(cpu_ssdt + i + 1u, name8, 8u) && cpu_ssdt[i + 9u] == 0x00u) {
+            found = i + 10u;
+            break;
+        }
+    }
+    if (found == 0u) {
+        log_str(L, "  [CpuSsdt] Subtable "); log_strn(L, name8, 8u);
+        log_str(L, " not found"); log_nl(L);
+        return;
+    }
+
+    UINTN pos = found;
+    UINT64 addr = 0u, slen = 0u;
+    if (!ReadAmlInt(cpu_ssdt, c_len, &pos, &addr) || !ReadAmlInt(cpu_ssdt, c_len, &pos, &slen)) {
+        log_str(L, "  [CpuSsdt] Subtable "); log_strn(L, name8, 8u);
+        log_str(L, " addr/len parse failed"); log_nl(L);
+        return;
+    }
+
+    log_str(L, "  [CpuSsdt] "); log_strn(L, name8, 8u);
+    log_str(L, " @0x"); log_hex(L, addr, 8);
+    log_str(L, " len="); log_dec(L, slen);
+
+    if (addr >= 0x100000ULL && addr < 0xF0000000ULL && slen >= ACPI_HDR_SIZE && slen <= 0x10000ULL) {
+        const UINT8 *sub = (const UINT8 *)(UINTN)addr;
+        UINT8 s8 = sum8(sub, (UINTN)slen);
+        log_str(L, " sum8="); log_dec(L, s8);
+        if (DoDump && ascii_eq_n(sub, "SSDT", 4u) && rd32(sub + ACPI_HDR_LEN) == (UINT32)slen && s8 == 0u) {
+            EFI_STATUS wst = WriteUsbFile(BS, ImageHandle, usb_path, sub, (UINTN)slen);
+            log_str(L, EFI_ERROR(wst) ? " dump=ERR" : " dump=OK");
+        }
+    } else {
+        log_str(L, " (out of range)");
+    }
+    log_nl(L);
+}
+
+static BOOLEAN InspectAndPatchCpuSsdt(EFI_BOOT_SERVICES *BS, EFI_HANDLE ImageHandle,
+                                      const UINT8 *xsdt, UINTN n_entries,
+                                      BOOLEAN EnableHwp, LOG_BUF *L) {
+    const UINT8 *cpu_ssdt = NULL;
+    UINT32 c_len = 0u;
+    for (UINTN i = 0; i < n_entries; i++) {
+        const UINT8 *t = (const UINT8 *)(UINTN)rd64(xsdt + ACPI_HDR_SIZE + i * 8u);
+        if (!t) continue;
+        const ACPI_SDT_HDR *hdr = (const ACPI_SDT_HDR *)t;
+        if (ascii_eq_n(hdr->Signature, "SSDT", 4u) &&
+            ascii_eq_n(hdr->OemTableId, "CpuSsdt", 7u)) {
+            cpu_ssdt = t;
+            c_len = hdr->Length;
+            break;
+        }
+    }
+    if (!cpu_ssdt || c_len < ACPI_HDR_SIZE || sum8(cpu_ssdt, c_len) != 0u) {
+        log_str(L, "  [CpuSsdt] Missing or invalid checksum"); log_nl(L);
+        return FALSE;
+    }
+
+    log_str(L, "  [CpuSsdt] Found @0x"); log_hex(L, (UINT64)(UINTN)cpu_ssdt, 8);
+    log_str(L, " len="); log_dec(L, c_len); log_nl(L);
+
+    /* Dynamically locate OperationRegion (PNVS, SystemMemory, DWordConst, ...) */
+    UINT32 pnvs_addr = 0u;
+    UINT64 pnvs_len = 0u;
+    for (UINTN i = ACPI_HDR_SIZE; i + 12u <= c_len; i++) {
+        if (cpu_ssdt[i] == 0x5Bu && cpu_ssdt[i + 1u] == 0x80u &&
+            ascii_eq_n(cpu_ssdt + i + 2u, "PNVS", 4u) &&
+            cpu_ssdt[i + 6u] == 0x00u && cpu_ssdt[i + 7u] == 0x0Cu) {
+            pnvs_addr = rd32(cpu_ssdt + i + 8u);
+            UINTN lp = i + 12u;
+            (void)ReadAmlInt(cpu_ssdt, c_len, &lp, &pnvs_len);
+            break;
+        }
+    }
+
+    /* Verify Field (PNVS, ...) starts with PGRV, 8, CFGD, 32 => CFGD is at PNVS + 1 */
+    BOOLEAN cfgd_layout_ok = FALSE;
+    for (UINTN i = ACPI_HDR_SIZE; i + 10u <= c_len; i++) {
+        if (ascii_eq_n(cpu_ssdt + i, "PGRV", 4u) && cpu_ssdt[i + 4u] == 0x08u &&
+            ascii_eq_n(cpu_ssdt + i + 5u, "CFGD", 4u) && cpu_ssdt[i + 9u] == 0x20u) {
+            cfgd_layout_ok = TRUE;
+            break;
+        }
+    }
+
+    BOOLEAN cfgd_ok = FALSE;
+    if (pnvs_addr >= 0x100000u && pnvs_addr < 0xF0000000u && cfgd_layout_ok) {
+        UINTN dump_len = (pnvs_len >= 5u && pnvs_len <= 0x6Cu) ? (UINTN)pnvs_len : 0x6Cu;
+        volatile UINT8 *pnvs = (volatile UINT8 *)(UINTN)pnvs_addr;
+        UINT8 pgrv = pnvs[0];
+        UINT8 cbytes[4];
+        for (UINTN k = 0; k < 4u; k++) cbytes[k] = pnvs[1u + k];
+        UINT32 cfgd_before = rd32(cbytes);
+
+        log_str(L, "  [PNVS] @0x"); log_hex(L, pnvs_addr, 8);
+        log_str(L, " len=0x"); log_hex(L, dump_len, 2);
+        log_str(L, " PGRV=0x"); log_hex(L, pgrv, 2);
+        log_str(L, " CFGD=0x"); log_hex(L, cfgd_before, 8);
+        log_nl(L);
+
+        log_str(L, "  [PNVS] RAW:");
+        for (UINTN k = 0; k < dump_len; k++) {
+            if ((k % 16u) == 0u) {
+                log_nl(L);
+                log_str(L, "    +"); log_hex(L, k, 2); log_str(L, ": ");
+            }
+            log_hex(L, pnvs[k], 2);
+            log_putc(L, ' ');
+        }
+        log_nl(L);
+
+        if (EnableHwp) {
+            UINT32 cfgd_target = cfgd_before | 0x00400000u;
+            UINT8 wbytes[4];
+            wr32(wbytes, cfgd_target);
+            for (UINTN k = 0; k < 4u; k++) pnvs[1u + k] = wbytes[k];
+            for (UINTN k = 0; k < 4u; k++) cbytes[k] = pnvs[1u + k];
+            UINT32 cfgd_after = rd32(cbytes);
+            cfgd_ok = ((cfgd_after & 0x00400000u) != 0u);
+            log_str(L, "  [PNVS] CFGD patch 0x"); log_hex(L, cfgd_before, 8);
+            log_str(L, " -> 0x"); log_hex(L, cfgd_after, 8);
+            log_str(L, cfgd_ok ? " (OK)" : " (FAILED)");
+            log_nl(L);
+        }
+    } else {
+        log_str(L, "  [PNVS] Locate/layout check failed (addr=0x"); log_hex(L, pnvs_addr, 8);
+        log_str(L, " layout="); log_dec(L, cfgd_layout_ok ? 1u : 0u); log_str(L, ")"); log_nl(L);
+    }
+
+    static CHAR16 DumpCpu0Hwp[] = L"\\M2_LOGS\\CPU0HWP.aml";
+    static CHAR16 DumpApHwp[]   = L"\\M2_LOGS\\APHWP.aml";
+    static CHAR16 DumpHwpLvt[]  = L"\\M2_LOGS\\HWPLVT.aml";
+    DumpCpuSsdtSubtable(BS, ImageHandle, cpu_ssdt, c_len, "CPU0HWP ", DumpCpu0Hwp, EnableHwp, L);
+    DumpCpuSsdtSubtable(BS, ImageHandle, cpu_ssdt, c_len, "APHWP   ", DumpApHwp,   EnableHwp, L);
+    DumpCpuSsdtSubtable(BS, ImageHandle, cpu_ssdt, c_len, "HWPLVT  ", DumpHwpLvt,  EnableHwp, L);
+
+    return cfgd_ok;
+}
+
+typedef struct {
+    UINTN Offset;
+    UINT8 Orig[28];
+    UINT8 New[28];
+} DSDT_OSYS_PATCH;
+
+static UINTN FindDsdtOsys2015Sites(const UINT8 *dsdt, UINT32 dlen, DSDT_OSYS_PATCH *sites, UINTN max_sites) {
+    static const UINT8 Pat2009[28] = {
+        0xA0, 0x1B, 0x5F, 0x4F, 0x53, 0x49, 0x0D,
+        'W', 'i', 'n', 'd', 'o', 'w', 's', ' ', '2', '0', '0', '9', 0x00,
+        0x70, 0x0B, 0xD9, 0x07, 0x4F, 0x53, 0x59, 0x53
+    };
+    static const UINT8 Pat2012[28] = {
+        0xA0, 0x1B, 0x5F, 0x4F, 0x53, 0x49, 0x0D,
+        'W', 'i', 'n', 'd', 'o', 'w', 's', ' ', '2', '0', '1', '2', 0x00,
+        0x70, 0x0B, 0xDC, 0x07, 0x4F, 0x53, 0x59, 0x53
+    };
+    UINTN count = 0u;
+
+    for (UINTN i = ACPI_HDR_SIZE; i + 28u <= dlen && count < max_sites; i++) {
+        if (ascii_eq_n(dsdt + i, (const char *)Pat2009, 28u)) {
+            if (i + 30u + 28u <= dlen && dsdt[i + 28u] == 0xA1u &&
+                ascii_eq_n(dsdt + i + 30u, (const char *)Pat2012, 28u)) {
+                sites[count].Offset = i;
+                mem_copy(sites[count].Orig, dsdt + i, 28u);
+                mem_copy(sites[count].New,  dsdt + i, 28u);
+                sites[count].New[17] = '1';
+                sites[count].New[18] = '5';
+                sites[count].New[22] = 0xDFu;
+                sites[count].New[23] = 0x07u;
+                count++;
+                i += 57u; /* Skip trailing ElseIf("Windows 2012") */
+            }
+        } else if (ascii_eq_n(dsdt + i, (const char *)Pat2012, 28u)) {
+            BOOLEAN is_elseif = (i >= 2u && dsdt[i - 2u] == 0xA1u);
+            if (!is_elseif) {
+                sites[count].Offset = i;
+                mem_copy(sites[count].Orig, dsdt + i, 28u);
+                mem_copy(sites[count].New,  dsdt + i, 28u);
+                sites[count].New[18] = '5';
+                sites[count].New[22] = 0xDFu;
+                sites[count].New[23] = 0x07u;
+                count++;
+            }
+        }
+    }
+    return count;
+}
+
 static EFI_STATUS InstallM2AcpiTables(EFI_BOOT_SERVICES *BS, EFI_SYSTEM_TABLE *ST,
                                       EFI_HANDLE ImageHandle, UINT32 Mode,
-                                      BOOLEAN IncludeSsdt, UINT32 InitialFlags, LOG_BUF *L) {
+                                      BOOLEAN IncludeSsdt, BOOLEAN EnableHwp,
+                                      UINT32 InitialFlags, LOG_BUF *L) {
     ACPI_RSDP_20 *rsdp = NULL;
     for (UINTN i = 0; i < ST->NumberOfTableEntries; i++) {
         if (guid_eq(&ST->ConfigurationTable[i].VendorGuid, &gAcpi20Guid)) {
@@ -1708,13 +1994,24 @@ static EFI_STATUS InstallM2AcpiTables(EFI_BOOT_SERVICES *BS, EFI_SYSTEM_TABLE *S
     UINT8 *dsdt = NULL;
     UINT32 dlen = 0;
     UINTN off_bcm = 0, off_pts = 0, off_wak = 0;
+    DSDT_OSYS_PATCH osys_sites[4];
+    UINTN osys_count = 0u;
+    BOOLEAN hwp_cfgd_ok = FALSE;
+
+    hwp_cfgd_ok = InspectAndPatchCpuSsdt(BS, ImageHandle, xsdt, n_entries, EnableHwp, L);
 
     if (IncludeSsdt) {
-        static CHAR16 SsdtHybridPath[] = L"\\EFI\\tools\\SSDT_HYBRID_MBP133.aml";
-        static CHAR16 SsdtIgpuPath[]   = L"\\EFI\\tools\\SSDT_IGPU_MBP133.aml";
+        static CHAR16 SsdtHybridPath[]    = L"\\EFI\\tools\\SSDT_HYBRID_MBP133.aml";
+        static CHAR16 SsdtHybridHwpPath[] = L"\\EFI\\tools\\SSDT_HYBRID_HWP.aml";
+        static CHAR16 SsdtIgpuPath[]      = L"\\EFI\\tools\\SSDT_IGPU_MBP133.aml";
+        static CHAR16 SsdtIgpuHwpPath[]   = L"\\EFI\\tools\\SSDT_IGPU_HWP.aml";
         BOOLEAN is_hybrid_ssdt = (Mode == M2_MODE_HYBRID);
-        CHAR16 *ssdt_path = is_hybrid_ssdt ? SsdtHybridPath : SsdtIgpuPath;
-        const char *ssdt_name = is_hybrid_ssdt ? "SSDT_HYBRID_MBP133.aml" : "SSDT_IGPU_MBP133.aml";
+        CHAR16 *ssdt_path = is_hybrid_ssdt
+            ? (EnableHwp ? SsdtHybridHwpPath : SsdtHybridPath)
+            : (EnableHwp ? SsdtIgpuHwpPath   : SsdtIgpuPath);
+        const char *ssdt_name = is_hybrid_ssdt
+            ? (EnableHwp ? "SSDT_HYBRID_HWP.aml" : "SSDT_HYBRID_MBP133.aml")
+            : (EnableHwp ? "SSDT_IGPU_HWP.aml"   : "SSDT_IGPU_MBP133.aml");
         EFI_STATUS sst = ReadUsbFile(BS, ImageHandle, ssdt_path, &ssdt_file, &ssdt_size);
         if (EFI_ERROR(sst) || !ssdt_file) {
             log_str(L, "  [ACPI] Read "); log_str(L, ssdt_name);
@@ -1771,6 +2068,15 @@ static EFI_STATUS InstallM2AcpiTables(EFI_BOOT_SERVICES *BS, EFI_SYSTEM_TABLE *S
             BS->FreePool(ssdt_file);
             return EFI_UNSUPPORTED;
         }
+
+        if (EnableHwp) {
+            osys_count = FindDsdtOsys2015Sites(dsdt, dlen, osys_sites, 4u);
+            log_str(L, "  [DSDT] OSYS->0x07DF sites found: "); log_dec(L, osys_count); log_nl(L);
+            for (UINTN k = 0; k < osys_count; k++) {
+                log_str(L, "    site #"); log_dec(L, k);
+                log_str(L, " @0x"); log_hex(L, osys_sites[k].Offset, 4); log_nl(L);
+            }
+        }
     }
 
     UINTN added_entries = IncludeSsdt ? 2u : 1u;
@@ -1809,6 +2115,7 @@ static EFI_STATUS InstallM2AcpiTables(EFI_BOOT_SERVICES *BS, EFI_SYSTEM_TABLE *S
     tbl->EcamBase            = gEcamBase;
 
     UINT8 old_dcsum = 0;
+    BOOLEAN osys_patched = FALSE;
     if (IncludeSsdt) {
         mem_copy(new_ssdt, ssdt_file, ssdt_size);
         old_dcsum = dsdt[ACPI_HDR_CSUM];
@@ -1816,12 +2123,39 @@ static EFI_STATUS InstallM2AcpiTables(EFI_BOOT_SERVICES *BS, EFI_SYSTEM_TABLE *S
         vdsdt[off_bcm] = 'X';
         vdsdt[off_pts] = 'X';
         vdsdt[off_wak] = 'X';
+        if (EnableHwp && osys_count > 0u) {
+            for (UINTN k = 0; k < osys_count; k++) {
+                for (UINTN b = 0; b < 28u; b++) {
+                    vdsdt[osys_sites[k].Offset + b] = osys_sites[k].New[b];
+                }
+            }
+            osys_patched = TRUE;
+        }
         vdsdt[ACPI_HDR_CSUM] = 0u;
         vdsdt[ACPI_HDR_CSUM] = (UINT8)(0u - sum8(dsdt, dlen));
-        if (vdsdt[off_bcm] != 'X' || vdsdt[off_pts] != 'X' || vdsdt[off_wak] != 'X' || sum8(dsdt, dlen) != 0u) {
+        BOOLEAN osys_rb_ok = TRUE;
+        if (osys_patched) {
+            for (UINTN k = 0; k < osys_count; k++) {
+                for (UINTN b = 0; b < 28u; b++) {
+                    if (vdsdt[osys_sites[k].Offset + b] != osys_sites[k].New[b]) {
+                        osys_rb_ok = FALSE;
+                        break;
+                    }
+                }
+            }
+        }
+        if (vdsdt[off_bcm] != 'X' || vdsdt[off_pts] != 'X' || vdsdt[off_wak] != 'X' ||
+            !osys_rb_ok || sum8(dsdt, dlen) != 0u) {
             vdsdt[off_bcm] = '_';
             vdsdt[off_pts] = '_';
             vdsdt[off_wak] = '_';
+            if (osys_patched) {
+                for (UINTN k = 0; k < osys_count; k++) {
+                    for (UINTN b = 0; b < 28u; b++) {
+                        vdsdt[osys_sites[k].Offset + b] = osys_sites[k].Orig[b];
+                    }
+                }
+            }
             vdsdt[ACPI_HDR_CSUM] = old_dcsum;
             log_str(L, "  [ACPI] DSDT memory not writable, reverted"); log_nl(L);
             BS->FreePool(tbl); BS->FreePool(new_ssdt); BS->FreePool(new_xsdt); BS->FreePool(new_rsdp);
@@ -1829,6 +2163,15 @@ static EFI_STATUS InstallM2AcpiTables(EFI_BOOT_SERVICES *BS, EFI_SYSTEM_TABLE *S
             return EFI_ACCESS_DENIED;
         }
         tbl->Flags |= M2_FLAG_SSDT_INJECTED;
+        if (EnableHwp && osys_patched && hwp_cfgd_ok) {
+            tbl->Flags |= M2_FLAG_HWP_PATCHED;
+            log_str(L, "  [HWP] SpeedShift/CPPC v2 patch ACTIVE (DSDT+PNVS+SSDT)"); log_nl(L);
+        } else if (EnableHwp) {
+            log_str(L, "  [HWP] WARNING: partial patch (osys=");
+            log_dec(L, osys_patched ? 1u : 0u);
+            log_str(L, " cfgd="); log_dec(L, hwp_cfgd_ok ? 1u : 0u);
+            log_str(L, ")"); log_nl(L);
+        }
     }
 
     mem_copy(new_xsdt, xsdt, xlen);
@@ -1880,6 +2223,13 @@ static EFI_STATUS InstallM2AcpiTables(EFI_BOOT_SERVICES *BS, EFI_SYSTEM_TABLE *S
             vdsdt[off_bcm] = '_';
             vdsdt[off_pts] = '_';
             vdsdt[off_wak] = '_';
+            if (osys_patched) {
+                for (UINTN k = 0; k < osys_count; k++) {
+                    for (UINTN b = 0; b < 28u; b++) {
+                        vdsdt[osys_sites[k].Offset + b] = osys_sites[k].Orig[b];
+                    }
+                }
+            }
             vdsdt[ACPI_HDR_CSUM] = old_dcsum;
             BS->FreePool(new_ssdt);
         }
@@ -2171,12 +2521,13 @@ static BOOLEAN EnsureGpuPrefsForMode(EFI_BOOT_SERVICES *BS, EFI_RUNTIME_SERVICES
 /* ---- Mode Runner ---- */
 
 static void ExecuteM2Mode(EFI_BOOT_SERVICES *BS, EFI_SYSTEM_TABLE *ST,
-                          EFI_HANDLE ImageHandle, LOG_BUF *L, UINT32 Mode) {
+                          EFI_HANDLE ImageHandle, LOG_BUF *L, UINT32 Mode, BOOLEAN EnableHwp) {
     SIMPLE_TEXT_OUTPUT_INTERFACE *ConOut = ST->ConOut;
     SIMPLE_INPUT_INTERFACE *ConIn = ST->ConIn;
     BOOLEAN want_intel_display = (Mode == M2_MODE_HYBRID || Mode == M2_MODE_INTEL_ONLY);
     BOOLEAN want_rail_off      = (Mode == M2_MODE_INTEL_ONLY);
     BOOLEAN want_setos         = (Mode != M2_MODE_NORMAL);
+    BOOLEAN want_hwp           = (EnableHwp && want_intel_display);
     UINT32  flags              = 0u;
 
     if (!EnsureGpuPrefsForMode(BS, ST->RuntimeServices, ConOut, ConIn, Mode)) {
@@ -2208,8 +2559,10 @@ static void ExecuteM2Mode(EFI_BOOT_SERVICES *BS, EFI_SYSTEM_TABLE *ST,
                (Mode == M2_MODE_INTEL_ONLY) ? " (Intel-Only Mode 4: Intel Display + AMD Rail OFF)" :
                (Mode == M2_MODE_AMD_DUAL)   ? " (Dual-GPU AMD Display + Intel Headless + 3-Reg FB)" :
                                               " (Normal Boot Camp + M2HY X-Ray)");
+    log_str(L, want_hwp ? " [HWP=ON]" : " [HWP=OFF]");
     log_nl(L);
     LogGpuPrefs(ST->RuntimeServices, L);
+    LogCpuHwpState(L);
 
     if (want_intel_display) {
         LogGmuxState(BS, L, "BEFORE");
@@ -2246,7 +2599,7 @@ static void ExecuteM2Mode(EFI_BOOT_SERVICES *BS, EFI_SYSTEM_TABLE *ST,
         }
     }
 
-    EFI_STATUS ast = InstallM2AcpiTables(BS, ST, ImageHandle, Mode, want_intel_display, flags, L);
+    EFI_STATUS ast = InstallM2AcpiTables(BS, ST, ImageHandle, Mode, want_intel_display, want_hwp, flags, L);
     if (EFI_ERROR(ast)) {
         WriteUsbFile(BS, ImageHandle, L"\\M2_LOGS\\m2_last.txt", L->Buf, L->Len);
         ConPrintA(ConOut, "\nERROR: InstallM2AcpiTables failed. Press any key...\n");
@@ -2315,6 +2668,22 @@ static UINT32 ParseAutoMode(EFI_BOOT_SERVICES *BS, EFI_HANDLE ImageHandle) {
     return 0u;
 }
 
+static BOOLEAN ParseHwpOption(EFI_BOOT_SERVICES *BS, EFI_HANDLE ImageHandle) {
+    EFI_LOADED_IMAGE_PROTOCOL *li = NULL;
+    if (EFI_ERROR(BS->HandleProtocol(ImageHandle, &gLoadedImageGuid, (VOID **)&li)) ||
+        !li || !li->LoadOptions || li->LoadOptionsSize < sizeof(CHAR16)) {
+        return FALSE;
+    }
+    const CHAR16 *opts = (const CHAR16 *)li->LoadOptions;
+    UINTN nchars = li->LoadOptionsSize / sizeof(CHAR16);
+    if (contains_ci16(opts, nchars, "hwp=1") ||
+        contains_ci16(opts, nchars, "speedshift") ||
+        contains_ci16(opts, nchars, "cppc")) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
 /* ---- UEFI Entry Point ---- */
 
 EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable) {
@@ -2333,9 +2702,10 @@ EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable) {
         return EFI_OUT_OF_RESOURCES;
     }
 
+    BOOLEAN hwp_opt = ParseHwpOption(BS, ImageHandle);
     UINT32 auto_mode = ParseAutoMode(BS, ImageHandle);
     if (auto_mode != 0u) {
-        ExecuteM2Mode(BS, SystemTable, ImageHandle, &L, auto_mode);
+        ExecuteM2Mode(BS, SystemTable, ImageHandle, &L, auto_mode, hwp_opt);
     }
 
     while (1) {
@@ -2372,6 +2742,9 @@ EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable) {
             "  [2] Intel Only           (Battery Saver ~9.3W, AMD Rail OFF)\n"
             "  [3] AMD Display + Intel  ([Experts Only] AMD Panel + Intel Helper)\n"
             "  [4] Boot Camp Default    (AMD Only, auto dGPU NVRAM)\n");
+        ConPrintA(ConOut, hwp_opt
+            ? "  [H] Toggle Intel SpeedShift / CPPC Unlock: ON\n"
+            : "  [H] Toggle Intel SpeedShift / CPPC Unlock: OFF\n");
         if (is_igpu) {
             ConPrintA(ConOut, "  [S] Switch gpu-power-prefs -> dGPU (delete) + Cold Reboot\n");
         } else {
@@ -2390,13 +2763,15 @@ EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable) {
         CHAR16 c = k.UnicodeChar;
 
         if (c == L'1') {
-            ExecuteM2Mode(BS, SystemTable, ImageHandle, &L, M2_MODE_HYBRID);
+            ExecuteM2Mode(BS, SystemTable, ImageHandle, &L, M2_MODE_HYBRID, hwp_opt);
         } else if (c == L'2') {
-            ExecuteM2Mode(BS, SystemTable, ImageHandle, &L, M2_MODE_INTEL_ONLY);
+            ExecuteM2Mode(BS, SystemTable, ImageHandle, &L, M2_MODE_INTEL_ONLY, hwp_opt);
         } else if (c == L'3') {
-            ExecuteM2Mode(BS, SystemTable, ImageHandle, &L, M2_MODE_AMD_DUAL);
+            ExecuteM2Mode(BS, SystemTable, ImageHandle, &L, M2_MODE_AMD_DUAL, hwp_opt);
         } else if (c == L'4') {
-            ExecuteM2Mode(BS, SystemTable, ImageHandle, &L, M2_MODE_NORMAL);
+            ExecuteM2Mode(BS, SystemTable, ImageHandle, &L, M2_MODE_NORMAL, hwp_opt);
+        } else if (c == L'h' || c == L'H') {
+            hwp_opt = !hwp_opt;
         } else if (c == L's' || c == L'S' || c == L'd' || c == L'D') {
             BOOLEAN to_igpu = ((c == L's' || c == L'S') && !is_igpu);
             ConPrintA(ConOut, to_igpu

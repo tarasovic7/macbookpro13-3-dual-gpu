@@ -118,6 +118,7 @@ def decode_flags(flags: int) -> str:
         (10, "DDI_POST_EBS_FIX"),
         (11, "VFCT_PATCHED"),
         (12, "GFX0_DOD_PATCHED"),
+        (13, "HWP_PATCHED"),
     ]
     on = [name for bit, name in bits if (flags >> bit) & 1]
     return "|".join(on) if on else "NONE"
@@ -315,6 +316,40 @@ try {
 }
 
 Write-Output ''
+Write-Output '--- CPU SpeedShift / CPPC & Power State ---'
+try {
+  $ev = Get-WinEvent -FilterHashtable @{ LogName='System'; ProviderName='Microsoft-Windows-Kernel-Processor-Power'; Id=55 } -MaxEvents 16 -ErrorAction SilentlyContinue |
+    Where-Object { $_.Message -match 'procesor 0\b|processor 0\b' } |
+    Select-Object -First 1
+  if ($ev) {
+    Write-Output "  EventID=55 Time=$($ev.TimeCreated)"
+    ($ev.Message -split "`r?`n") | Where-Object { $_ -match '\S' } | ForEach-Object { "    $_" }
+  } else {
+    Write-Output '  (no Kernel-Processor-Power Event ID 55 found for processor 0)'
+  }
+} catch {
+  Write-Output "  Event55 query error: $($_.Exception.Message)"
+}
+try {
+  $pcfg = powercfg /qh SCHEME_CURRENT SUB_PROCESSOR
+  foreach ($alias in @('PERFEPP', 'PERFBOOSTMODE', 'PROCTHROTTLEMAX', 'PROCFREQMAX', 'PERFAUTONOMOUS')) {
+    $m = $pcfg | Select-String -Pattern "GUID Alias:\s*$alias\s*$" -Context 0,3 | Select-Object -First 1
+    if ($m) {
+      $ctx = ($m.Context.PostContext | ForEach-Object { $_.Trim() }) -join ' | '
+      "  powercfg $alias : $ctx"
+    }
+  }
+} catch {
+  Write-Output "  powercfg query error: $($_.Exception.Message)"
+}
+try {
+  $ssdtKeys = Get-ChildItem 'HKLM:\HARDWARE\ACPI\SSDT' -ErrorAction SilentlyContinue | Select-Object -ExpandProperty PSChildName
+  "  ACPI SSDT subkeys: $($ssdtKeys -join ', ')"
+} catch {
+  Write-Output "  ACPI SSDT key error: $($_.Exception.Message)"
+}
+
+Write-Output ''
 Write-Output '--- Battery & Sleep States ---'
 $bat = Get-CimInstance -Namespace root/wmi -ClassName BatteryStatus -ErrorAction SilentlyContinue
 if ($bat) {
@@ -431,6 +466,14 @@ def main() -> int:
         uefi_copy = os.path.join(args.out_dir, f"{stem}_uefi.txt")
         shutil.copy2(args.usb_log, uefi_copy)
         print(f"Copied UEFI log -> {uefi_copy}")
+
+    usb_log_dir = os.path.dirname(args.usb_log)
+    for sub_name in ("CPU0HWP.aml", "APHWP.aml", "HWPLVT.aml"):
+        src_sub = os.path.join(usb_log_dir, sub_name)
+        if os.path.isfile(src_sub):
+            dst_sub = os.path.join(args.out_dir, f"{stem}_{sub_name}")
+            shutil.copy2(src_sub, dst_sub)
+            print(f"Copied HWP subtable -> {dst_sub}")
 
     print(report)
     print(f"Saved: {bin_path}")

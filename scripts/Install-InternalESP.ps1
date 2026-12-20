@@ -40,7 +40,9 @@ if (Get-PSDrive -Name $DriveChar -ErrorAction SilentlyContinue) {
 $ProdFiles = @(
     @{ Src = Join-Path $RepoRoot 'uefi\m2_hybrid\build\mbp133_m2_hybrid.efi';   Name = 'mbp133_m2_hybrid.efi' },
     @{ Src = Join-Path $RepoRoot 'uefi\m2_hybrid\build\SSDT_HYBRID_MBP133.aml'; Name = 'SSDT_HYBRID_MBP133.aml' },
-    @{ Src = Join-Path $RepoRoot 'uefi\m1b_igpu\build\SSDT_IGPU_MBP133.aml';    Name = 'SSDT_IGPU_MBP133.aml' }
+    @{ Src = Join-Path $RepoRoot 'uefi\m2_hybrid\build\SSDT_HYBRID_HWP.aml';    Name = 'SSDT_HYBRID_HWP.aml' },
+    @{ Src = Join-Path $RepoRoot 'uefi\m1b_igpu\build\SSDT_IGPU_MBP133.aml';    Name = 'SSDT_IGPU_MBP133.aml' },
+    @{ Src = Join-Path $RepoRoot 'uefi\m1b_igpu\build\SSDT_IGPU_HWP.aml';       Name = 'SSDT_IGPU_HWP.aml' }
 )
 $ConfSrc   = Join-Path $RepoRoot 'scripts\usb_refind\refind_internal.conf'
 $RefindSrc = Join-Path $SourceRefindDrive 'EFI\BOOT\BOOTX64.EFI'
@@ -144,9 +146,9 @@ try {
     Write-Host "Safety check PASSED: bootmgfw.efi SHA-256 is 100% unchanged."
 
     if (-not $Uninstall) {
-        Write-Host "`nNEXT STEP (REQUIRED ONCE FOR APPLE EFI ON MACBOOKPRO13,3):"
-        Write-Host "  macOS Recovery (Cmd+R) IS REQUIRED — normal macOS SIP blocks bless on disk0s1."
-        Write-Host "  Reboot holding Cmd+R -> Utilities -> Terminal, mount/keep REFIND_USB plugged in, and run:"
+        Write-Host "`nDONE! Updated internal ESP rEFInd + tools (bootmgfw.efi untouched)."
+        Write-Host "If rEFInd was already blessed once on disk0s1, macOS Recovery bless does NOT need to be repeated."
+        Write-Host "For a FIRST-TIME install only, reboot into macOS Recovery (Cmd+R) -> Utilities -> Terminal and run:"
         Write-Host "    sh /Volumes/REFIND_USB/MACOS/bless-refind.command"
     }
 } finally {

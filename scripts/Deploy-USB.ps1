@@ -35,7 +35,9 @@ New-Item -ItemType Directory -Force $ToolsDir | Out-Null
 $ProdFiles = @(
     @{ Src = Join-Path $RepoRoot 'uefi\m2_hybrid\build\mbp133_m2_hybrid.efi';   Dst = Join-Path $ToolsDir 'mbp133_m2_hybrid.efi' },
     @{ Src = Join-Path $RepoRoot 'uefi\m2_hybrid\build\SSDT_HYBRID_MBP133.aml'; Dst = Join-Path $ToolsDir 'SSDT_HYBRID_MBP133.aml' },
-    @{ Src = Join-Path $RepoRoot 'uefi\m1b_igpu\build\SSDT_IGPU_MBP133.aml';    Dst = Join-Path $ToolsDir 'SSDT_IGPU_MBP133.aml' }
+    @{ Src = Join-Path $RepoRoot 'uefi\m2_hybrid\build\SSDT_HYBRID_HWP.aml';    Dst = Join-Path $ToolsDir 'SSDT_HYBRID_HWP.aml' },
+    @{ Src = Join-Path $RepoRoot 'uefi\m1b_igpu\build\SSDT_IGPU_MBP133.aml';    Dst = Join-Path $ToolsDir 'SSDT_IGPU_MBP133.aml' },
+    @{ Src = Join-Path $RepoRoot 'uefi\m1b_igpu\build\SSDT_IGPU_HWP.aml';       Dst = Join-Path $ToolsDir 'SSDT_IGPU_HWP.aml' }
 )
 
 foreach ($f in $ProdFiles) {
